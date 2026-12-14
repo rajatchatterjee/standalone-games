@@ -15,7 +15,8 @@ the game are correct. The game itself switches the festive look on and off by da
 | `ganesh` | Ganesh Chaturthi | about 7 days before to the visarjan day (moves) | to build |
 | `pujo` | Durga Puja (Pujo) | Mahalaya to Bijoya Dashami (moves) | to build |
 | `diwali` | Diwali | about 10 days before Lakshmi puja to Bhai Dooj + 2 (moves) | built |
-| `xmas` | Christmas | 1 December to 6 January | built |
+| `xmas` | Christmas | 1 to 27 December | built |
+| `newyear` | New Year | 28 December to 6 January | built |
 
 When two windows overlap, the season listed first in the `SEASONS` array in the game wins,
 so keep the array in calendar order and make windows not overlap.
@@ -49,7 +50,7 @@ just before the `play logging (GoatCounter)` block, headed
    pink bow and blue eyes; keep her recognisable.
 4. **Items.** 12 to 16 new `IT` entries drawn in SVG with origin at bottom-centre, sized
    like the existing ones. Add a seasonal pillow variant and trash variant (use the next
-   free number range: Christmas uses 30+, so use 40+, then 50+ ...) and a `letterK`
+   free number range: Christmas uses 30+ and New Year 40+, so use 50+, then 60+ ...) and a `letterK`
    variant (her monogram goes in every level). Add flat items to `NOSH`, big floor items
    to `BIGZ` and the rug list in `makeItems`, lights to `GLOW`, new pattern or gradient ids
    to `DEFIDS`.

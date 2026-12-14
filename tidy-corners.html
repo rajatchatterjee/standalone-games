@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tidy Corners">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="A cosy room-tidying game with thirty-six levels, starring Kachori the cat.">
+<meta name="description" content="A cosy room-tidying game with forty-four levels, starring Kachori the cat.">
 <style>html{box-sizing:border-box;color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Tidy Corners</title>
 <meta name="claude:search" content="A cosy drag-and-drop room tidying puzzle game starring a fluffy white cat. Players drag scattered things back onto shelves, mantels and tables, and put rubbish in the bin, across illustrated levels including seasonal festival rooms. Similar to decluttering and organising games.">
@@ -171,6 +171,16 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .xtoy .swing,.xtoy .shake{transform-box:fill-box}
 @keyframes bellswing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes gshake{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.xtoy.ring .shake{transform-box:fill-box;transform-origin:50% 100%;animation:gshake .12s ease-in-out 6 alternate}
+/* ---------- New Year look (html.newyear) ---------- */
+:root.newyear{--bg:#eceef6;--panel:#fbfbfe;--line:#d5d9e8;--accent:#a8790f;--accent-soft:#f3e6c2;--stage:#e1e4ef;--muted:#565d75}
+@media (prefers-color-scheme: dark){:root.newyear:not([data-theme="light"]){--bg:#0f1226;--panel:#181c36;--line:#2c3256;--accent:#f0c75a;--accent-soft:#332a14;--stage:#0b0d1c;--muted:#a3a9c4;color-scheme:dark}}
+:root.newyear[data-theme="dark"]{--bg:#0f1226;--panel:#181c36;--line:#2c3256;--accent:#f0c75a;--accent-soft:#332a14;--stage:#0b0d1c;--muted:#a3a9c4;color-scheme:dark}
+.nystory{background:linear-gradient(135deg,#141c3f,#1e2a5a 55%,#5b3f9c);color:#f5f3ff;border:none;position:relative;overflow:hidden}
+.nystory p{color:#dfe3f5}.nystory .lvl{color:#f5d77a}.nystory h2{color:#fff}.nystory .btn.primary{background:#f5d77a;border-color:#f5d77a;color:#141c3f}
+.sparkbg{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 15% 25%,#f5d77a 50%,transparent 51%),radial-gradient(1.5px 1.5px at 60% 15%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 80% 55%,#ec6f9a 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 75%,#2bb3a3 50%,transparent 51%),radial-gradient(2.5px 2.5px at 90% 20%,#f5d77a 50%,transparent 51%);background-size:160px 160px;animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:.8}}
+.nystory>*:not(.sparkbg){position:relative}
 /* ---------- tidy room picker: one section at a time ---------- */
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0;background:var(--bg)}
 .tabs::-webkit-scrollbar{display:none}
@@ -278,7 +288,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
    Test any season with ?season=<id> in the URL, or ?season=none.
    See tools/SEASONS.md for how to add a new season. */
 const SEASONS=[
-  {id:'xmas',name:'Christmas',from:'12-01',to:'01-06'},
+  {id:'xmas',name:'Christmas',from:'12-01',to:'12-27'},
+  {id:'newyear',name:'New Year',from:'12-28',to:'01-06'},
   {id:'diwali',name:'Diwali',dates:{2026:['10-25','11-15'],2027:['10-15','11-05']}}];
 function activeSeason(){try{const q=new URLSearchParams(location.search).get('season');if(q)return q==='none'?'':q}catch(e){}
   const d=new Date(),y=d.getFullYear(),md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -286,8 +297,10 @@ function activeSeason(){try{const q=new URLSearchParams(location.search).get('se
 const ACTIVE=activeSeason();
 const DIWALI={look:ACTIVE==='diwali',levels:true};
 const XMAS={look:ACTIVE==='xmas',levels:true};
+const NEWYEAR={look:ACTIVE==='newyear',levels:true};
 if(DIWALI.look)document.documentElement.classList.add('diwali');
 if(XMAS.look)document.documentElement.classList.add('xmas');
+if(NEWYEAR.look)document.documentElement.classList.add('newyear');
 /* ================= palette & primitives ================= */
 const C={teal:'#4f7c86',clay:'#c7774f',mustard:'#dfae4b',navy:'#3e5168',sage:'#7f9c86',blush:'#e3a99a',
   leaf:'#4f7f45',leafL:'#7fad62',pot:'#efe9df',terra:'#c46d4a',wood:'#c8a27a',woodD:'#9c7550',paper:'#f4f1ea',ink:'#3a3f44'};
@@ -317,6 +330,7 @@ function room(o){
   s+=R(WX0,535,WW,10,o.base||'#d9d2c6')+R(WX0,545,WW,3,'rgba(0,0,0,.08)');
   if(DIWALI.look&&!o.noFestoon)s+=festoon(o.ceiling?30:6);
   else if(XMAS.look&&!o.noFestoon)s+=pineSwag(o.ceiling?30:6);
+  else if(NEWYEAR.look&&!o.noFestoon)s+=tinselSwag(o.ceiling?30:6);
   return s}
 function curtainWindow(x,w){
   let s=R(x,24,w,500,'#fff3d2')+`<ellipse cx="${x+60}" cy="380" rx="90" ry="150" fill="#fffbe9" opacity=".8"/>`;
@@ -1149,6 +1163,150 @@ function snowfall(){if(RM||!G)return;const fx=svg.querySelector('#fx');if(!fx)re
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;fx.appendChild(g);setTimeout(()=>g.remove(),8500);setTimeout(jingle,300)}
 
 
+/* ================================================================
+   NEW YEAR SEASON — party night and New Year's Day.
+   Switched on by the SEASONS calendar (id 'newyear').
+   ================================================================ */
+const NY={navy:'#1e2a5a',navyD:'#141c3f',gold:'#d4a72c',goldL:'#f5d77a',goldD:'#a67c12',pink:'#ec6f9a',teal:'#2bb3a3',silver:'#cfd6e2',purple:'#7c5cc4'};
+const NYEAR=(()=>{const d=new Date();return String(d.getMonth()>=10?d.getFullYear()+1:d.getFullYear())})();
+function tinselSwag(y0){let s='';const span=120,sag=16;
+  for(let x=WX0;x<WX0+WW;x+=span){const d=`M${x} ${y0} Q${x+span/2} ${y0+sag*2} ${x+span} ${y0}`;
+    s+=`<path d="${d}" stroke="${NY.goldD}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${NY.goldL}" stroke-width="6" fill="none" stroke-dasharray="1.5 2.5"/>`;
+    for(let k=1;k<6;k++){const t=k/6,bx=x+span*t,by=y0+(1-(2*t-1)**2)*sag+6,c=[NY.navy,NY.pink,NY.teal,NY.purple,NY.gold][k%5];
+      s+=`<path d="M${(bx-6).toFixed(1)} ${by.toFixed(1)} H${(bx+6).toFixed(1)} L${bx.toFixed(1)} ${(by+13).toFixed(1)}Z" fill="${c}"/>`}
+    s+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+20}" stroke="${NY.goldL}" stroke-width="1"/>`+nyStar(x,y0+27,7,NY.gold)}
+  return s}
+function nyStar(cx,cy,r,c){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=`${(cx+Math.cos(a)*rr).toFixed(1)},${(cy+Math.sin(a)*rr).toFixed(1)} `}return `<polygon points="${p}" fill="${c}"/>`}
+/* Kachori's party hat */
+{const _k=kachori;kachori=function(x,y,sc,peek){const h=_k(x,y,sc,peek);if(!NEWYEAR.look)return h;
+  const hat=`<g transform="rotate(-18 -8 -64)"><path d="M-20 -64 L-6 -100 L8 -64Z" fill="${NY.navy}"/><path d="M-16.5 -73 L-2.5 -79 M-13 -83 L-4.5 -87 M-9.6 -92 L-5.6 -94" stroke="${NY.goldL}" stroke-width="3"/><path d="M-20 -64 Q-6 -60 8 -64" stroke="${NY.goldL}" stroke-width="2.4" fill="none"/>`+nyStar(-6,-102,6,NY.goldL)+`</g>`;
+  const i=h.lastIndexOf('</g>');return h.slice(0,i)+hat+h.slice(i)}}
+
+/* ---------- New Year items ---------- */
+Object.assign(IT,{
+ balloons:{w:76,h:136,hit:[-40,-140,80,144],d:v=>{const sets=[[NY.gold,NY.navy,NY.pink],[NY.silver,NY.teal,NY.gold],[NY.purple,NY.gold,NY.silver]][v%3];
+   let s='';[[-18,-104,-14],[18,-108,12],[0,-124,0]].forEach(([bx,by,a],i)=>{s+=`<path d="M0 -6 Q${bx*.4} -40 ${bx} ${by+22}" stroke="#9aa1b5" stroke-width="1" fill="none"/>`+
+     `<ellipse cx="${bx}" cy="${by}" rx="17" ry="21" fill="${sets[i]}" transform="rotate(${a} ${bx} ${by})"/><ellipse cx="${bx-6}" cy="${by-8}" rx="4" ry="7" fill="#fff" opacity=".35" transform="rotate(${a} ${bx} ${by})"/><path d="M${bx-3} ${by+21} l3 4 l3 -4Z" fill="${sets[i]}"/>`});
+   return s+`<path d="M-7 0 L-5 -10 H5 L7 0Z" fill="${NY.goldD}"/>`}},
+ nybanner:{w:290,h:66,d:()=>{const w='HAPPY NEW YEAR';let s=`<path d="M-145 -62 Q0 -38 145 -62" stroke="#6b7280" stroke-width="1.4" fill="none"/>`;const n=w.length;
+   for(let i=0;i<n;i++){const t=(i+.5)/n,x=-145+t*290,y=-62+24*(1-(2*t-1)**2)*.5*2;if(w[i]===' ')continue;
+     s+=`<path d="M${(x-9.5).toFixed(1)} ${(y).toFixed(1)} H${(x+9.5).toFixed(1)} V${(y+20).toFixed(1)} L${x.toFixed(1)} ${(y+27).toFixed(1)} L${(x-9.5).toFixed(1)} ${(y+20).toFixed(1)}Z" fill="${i%2?NY.navy:NY.gold}"/>`+TXT(x.toFixed(1),(y+15).toFixed(1),w[i],12,i%2?NY.goldL:NY.navy)}
+   return s}},
+ discoball:{w:54,h:126,d:()=>{let s=`<circle class="glow" cx="0" cy="-26" r="40" fill="#fff6c9" fill-opacity=".6"/><line x1="0" y1="-126" x2="0" y2="-48" stroke="#6b7280" stroke-width="1.6"/><circle cx="0" cy="-26" r="23" fill="#b8c2d4"/>`;
+   for(let r=-3;r<=3;r++)for(let c=-3;c<=3;c++){const x=c*6.4,y=-26+r*6.4;if(x*x+(y+26)**2>470)continue;s+=R((x-2.8).toFixed(1),(y-2.8).toFixed(1),5.6,5.6,(r+c)%3?'#dfe5ef':'#8f9bb2')}
+   return s+`<circle cx="-8" cy="-34" r="4" fill="#fff"/>`+R(-4,-50,8,4,'#6b7280')}},
+ partyhat:{w:32,h:44,d:v=>{const [a,b]=[[NY.navy,NY.goldL],[NY.pink,'#fff'],[NY.teal,NY.goldL]][v%3];return `<path d="M-14 0 L0 -38 L14 0Z" fill="${a}"/><path d="M-10 -10 L8.4 -16 M-6.6 -20 L5 -24.6 M-3.4 -29 L2.4 -31" stroke="${b}" stroke-width="3"/><path d="M-14 0 Q0 4 14 0" stroke="${b}" stroke-width="2.4" fill="none"/>`+nyStar(0,-40,6,NY.goldL)}},
+ cupcakes:{w:66,h:44,d:()=>{let s=R(-32,-8,64,8,NY.silver,'rx="2"');[-20,0,20].forEach((x,i)=>{s+=`<path d="M${x-9} -8 L${x-7} -22 H${x+7} L${x+9} -8Z" fill="${[NY.gold,NY.pink,NY.teal][i]}"/><path d="M${x-10} -22 Q${x-10} -34 ${x} -34 Q${x+10} -34 ${x+10} -22Z" fill="#fff4f6"/>`+
+   `<line x1="${x}" y1="-34" x2="${x}" y2="-42" stroke="#9ca3af" stroke-width="1.2"/>`+nyStar(x,-43,3.4,NY.goldL)});return s}},
+ fizz:{w:26,h:66,d:()=>`<path d="M-9 0 V-38 Q-9 -46 -4 -50 V-60 H4 V-50 Q9 -46 9 -38 V0Z" fill="#2f5d3a"/>`+R(-5,-66,10,10,NY.gold,'rx="2"')+R(-9,-34,18,18,'#f5efe0')+TXT(0,-22,'FIZZ',6,NY.navy)+`<path d="M-6 -44 V-6" stroke="rgba(255,255,255,.3)" stroke-width="2"/>`},
+ flutes:{w:42,h:44,d:()=>[-9,9].map(x=>`<path d="M${x-5} -42 L${x-4} -24 Q${x} -19 ${x+4} -24 L${x+5} -42Z" fill="rgba(245,215,122,.75)" stroke="rgba(170,140,60,.6)" stroke-width="1"/><line x1="${x}" y1="-20" x2="${x}" y2="-3" stroke="rgba(170,170,180,.9)" stroke-width="1.6"/><ellipse cx="${x}" cy="-2" rx="6" ry="1.8" fill="rgba(170,170,180,.9)"/><circle cx="${x-1}" cy="-32" r="1" fill="#fff"/><circle cx="${x+1.5}" cy="-27" r=".9" fill="#fff"/>`).join('')},
+ popcorn:{w:38,h:44,d:()=>{let s=`<path d="M-15 -30 H15 L11 0 H-11Z" fill="#fff"/>`+[-10,-2,6].map(x=>`<path d="M${x} -30 H${x+4} L${x+3} 0 H${x-1}Z" fill="${NY.pink}"/>`).join('');const r=rngOf(4);
+   for(let i=0;i<11;i++)s+=`<circle cx="${(r()*26-13).toFixed(1)}" cy="${(-32-r()*10).toFixed(1)}" r="${(3+r()*2).toFixed(1)}" fill="${r()<.3?'#f5e6b8':'#fffaf0'}"/>`;return s}},
+ nyclock:{w:62,h:62,d:()=>`<circle cx="0" cy="-31" r="29" fill="${NY.gold}"/><circle cx="0" cy="-31" r="24" fill="#fffdf6"/>`+[...Array(12)].map((_,i)=>`<line x1="0" y1="-52" x2="0" y2="${i%3?-49:-47}" stroke="${NY.navy}" stroke-width="${i%3?1.2:2.2}" transform="rotate(${i*30} 0 -31)"/>`).join('')+
+   `<line x1="0" y1="-31" x2="-1.5" y2="-47" stroke="${NY.navy}" stroke-width="2.6" stroke-linecap="round"/><line x1="0" y1="-31" x2="-2.5" y2="-43" stroke="${NY.navy}" stroke-width="3.4" stroke-linecap="round"/><circle cx="0" cy="-31" r="2.4" fill="${NY.pink}"/>`},
+ streamers:{w:56,h:96,d:v=>{let s='';[[-16,NY.pink],[0,NY.gold],[16,NY.teal]].forEach(([x,c],i)=>{s+=`<path d="M${x} -96 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20" stroke="${v%2?[NY.purple,NY.silver,NY.gold][i]:c}" stroke-width="4" fill="none" stroke-linecap="round"/>`});return s+R(-26,-98,52,4,NY.goldD,'rx="2"')}},
+ nyrug:{w:300,h:50,d:()=>{let s=`<path d="M-150 0 H150 L128 -46 H-128Z" fill="${NY.navy}"/><path d="M-140 -5 H140 L122 -41 H-122Z" fill="none" stroke="${NY.goldL}" stroke-width="2"/>`;
+   const r=rngOf(17);for(let i=0;i<16;i++)s+=nyStar((r()*220-110).toFixed(1)*1,(-10-r()*28).toFixed(1)*1,2+r()*3,NY.goldL);return s}},
+ planner:{w:60,h:18,d:()=>R(-28,-16,56,16,NY.navy,'rx="2"')+R(22,-16,6,16,NY.gold)+R(-24,-13,44,2,'rgba(255,255,255,.25)')+TXT(-4,-4.5,NYEAR,8,NY.goldL)+R(-28,-3,52,3,'#f5efe0')},
+ calendar:{w:64,h:84,d:()=>{let s=`<circle cx="0" cy="-84" r="2" fill="#6b7280"/>`+R(-30,-80,60,80,'#fff','stroke="#ddd6cb"')+R(-30,-80,60,20,NY.pink)+TXT(0,-66,'JANUARY',8,'#fff')+TXT(0,-61.5,NYEAR,0.01,'#fff');
+   s+=TXT(0,-63+12,'',1,'#fff');for(let r=0;r<5;r++)for(let c=0;c<7;c++){const n=r*7+c-4;if(n<1||n>31)continue;s+=`<circle cx="${-24+c*8}" cy="${-50+r*10}" r="${n===1?4.2:1.4}" fill="${n===1?NY.gold:'#9ca3af'}"/>`}
+   return s+TXT(-24+5*8-0,-50+0+3,'',1,'#000')}},
+ sneakers:{w:66,h:30,d:()=>[-16,16].map((x,i)=>`<g transform="translate(${x} 0)"><path d="M-14 0 V-12 Q-14 -22 -6 -22 Q2 -22 4 -14 L14 -10 Q18 -8 17 0Z" fill="${NY.teal}"/><path d="M-15 0 H18" stroke="#fff" stroke-width="4"/><path d="M-6 -20 L2 -12 M-4 -22 L4 -14" stroke="#fff" stroke-width="1.6"/></g>`).join('')},
+ yogamat:{w:72,h:26,d:()=>`<rect x="-34" y="-24" width="68" height="24" rx="12" fill="${NY.purple}"/><ellipse cx="34" cy="-12" rx="7" ry="12" fill="#9b80d8"/><path d="M34 -12 m-3 0 a3 3 0 1 0 6 0 a5 5 0 1 0 -10 0" stroke="${NY.purple}" stroke-width="1.6" fill="none"/>`+R(-14,-25,6,26,'#3b3054')+R(10,-25,6,26,'#3b3054')},
+ dumbbell:{w:52,h:20,d:()=>R(-14,-11,28,4,'#6b7280','rx="2"')+R(-24,-18,10,18,NY.pink,'rx="3"')+R(14,-18,10,18,NY.pink,'rx="3"')},
+ bottle:{w:22,h:54,d:()=>R(-8,-46,16,46,NY.teal,'rx="5"')+R(-5,-54,10,9,'#1f2937','rx="2"')+R(-8,-30,16,10,'rgba(255,255,255,.35)')},
+ visionboard:{w:100,h:78,d:()=>R(-48,-78,96,78,'#b88d55','rx="3"')+R(-44,-74,88,70,'#d9b98c')+R(-38,-68,26,20,'#fef3c7','transform="rotate(-6 -25 -58)"')+R(-8,-70,26,30,'#cfe3e8','transform="rotate(4 5 -55)"')+`<path d="M-6 -46 l8 -12 l6 7 l4 -4 l6 10Z" fill="#7f9c86" transform="rotate(4 5 -55)"/>`+
+   R(22,-66,20,18,'#fde7f0','transform="rotate(8 32 -57)"')+R(-36,-40,30,22,'#e0e7ff','transform="rotate(3 -21 -29)"')+TXT(-21,-27,'READ',6,NY.navy)+R(4,-34,34,22,'#fef3c7','transform="rotate(-5 21 -23)"')+TXT(21,-21,'TRAVEL',5.6,NY.pink)+
+   [[-25,-66],[5,-68],[32,-64],[-21,-38],[21,-32]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#dc2626"/>`).join('')},
+ resjar:{w:36,h:50,d:()=>{let s=R(-15,-42,30,42,'rgba(220,235,238,.45)','rx="5" stroke="rgba(150,170,175,.7)" stroke-width="1.2"');const r=rngOf(23);
+   for(let i=0;i<9;i++)s+=R((r()*20-12).toFixed(1),(-8-r()*28).toFixed(1),9,6,[NY.goldL,'#fde7f0','#e0e7ff','#d1fae5'][i%4],`rx="1" transform="rotate(${(r()*60-30).toFixed(0)})"`);
+   return s+R(-17,-48,34,8,NY.gold,'rx="3"')+R(-11,-24,22,10,'#fff','rx="1.5"')+TXT(0,-16.5,'2DO',6,NY.navy)}}
+});
+IT.calendar.d=()=>{let s=`<circle cx="0" cy="-84" r="2" fill="#6b7280"/>`+R(-30,-80,60,80,'#fff','stroke="#ddd6cb"')+R(-30,-80,60,22,NY.pink)+TXT(0,-69,'JANUARY',8,'#fff')+TXT(0,-61,NYEAR,7,'#fff');
+  for(let r=0;r<5;r++)for(let c=0;c<7;c++){const n=r*7+c-4;if(n<1||n>31)continue;s+=n===1?`<circle cx="${-24+c*8}" cy="${-48+r*10}" r="4.2" fill="${NY.gold}"/>`:`<circle cx="${-24+c*8}" cy="${-48+r*10}" r="1.4" fill="#9ca3af"/>`}return s};
+/* the year, digit by digit, as gold foil balloons: one kind per digit so each goes in its own place */
+for(let n=0;n<10;n++)IT['num'+n]={w:46,h:66,d:()=>`<path d="M0 0 q4 -6 0 -10" stroke="#9aa1b5" stroke-width="1" fill="none"/>`+`<text x="0" y="-10" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="66" fill="${NY.gold}" stroke="${NY.goldD}" stroke-width="2">${n}</text><text x="-3" y="-14" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="66" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.4">${n}</text>`};
+{const pD=IT.pillow.d;IT.pillow.d=v=>{if(v<40)return pD(v);const sh=`M-27 0 Q-31 -23 -25 -44 Q0 -49 25 -44 Q31 -23 27 0 Q0 4 -27 0Z`;
+  if(v%2)return `<path d="${sh}" fill="${NY.gold}"/>`+[[-12,-32],[6,-36],[14,-18],[-8,-14],[0,-24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${NY.goldL}"/>`).join('');
+  return `<path d="${sh}" fill="${NY.navy}"/>`+nyStar(-10,-30,5,NY.goldL)+nyStar(10,-16,4,NY.goldL)+nyStar(12,-34,2.6,NY.goldL)+nyStar(-12,-12,2.6,NY.goldL)}}
+{const kD=IT.letterK.d;IT.letterK.d=v=>v!==4?kD(v):`<path d="M-15 0 V-46 H-5 V-27 L8 -46 H20 L4 -24 L20 0 H8 L-2 -17 L-5 -13 V0 Z" fill="${NY.gold}" stroke="${NY.goldD}" stroke-width="1"/><path d="M-13 -44 V-2" stroke="rgba(255,255,255,.45)" stroke-width="2"/>`+nyStar(16,-46,6,NY.navy)}
+{const tD=IT.trash.d;IT.trash.d=v=>{if(v<40)return tD(v);const k=v%3;
+  if(k===0)return `<path d="M-12 -2 Q-14 -12 -6 -16 Q0 -10 4 -18 Q12 -14 11 -4 Q2 2 -12 -2Z" fill="${NY.pink}"/><path d="M4 -18 q3 -4 1 -6" stroke="#9aa1b5" stroke-width="1" fill="none"/>`;
+  if(k===1)return `<path d="M-14 -4 L8 -12 L12 -4 L-12 0Z" fill="${NY.teal}"/><path d="M-6 -8 l2 6 M2 -10 l2 6" stroke="${NY.goldL}" stroke-width="2"/><path d="M12 -8 q6 -6 4 -12" stroke="${NY.goldL}" stroke-width="1.4" fill="none"/>`;
+  let s='';const r=rngOf(v);for(let i=0;i<12;i++)s+=R((r()*22-11).toFixed(1),(-3-r()*14).toFixed(1),4,2.4,[NY.pink,NY.gold,NY.teal,NY.purple][i%4],`transform="rotate(${(r()*180).toFixed(0)})"`);return s}}
+['nybanner','streamers','nyrug','calendar','visionboard','discoball','balloons'].forEach(k=>NOSH.add(k));
+for(let n=0;n<10;n++)NOSH.add('num'+n);
+['nyrug','balloons'].forEach(k=>BIGZ.add(k));
+Object.assign(GLOW,{discoball:[26,200,170,0]});
+
+/* ---------- New Year furniture and toys ---------- */
+function sideboard(x,w){return panel(x,456,w,14)+drawers(x+8,470,w/2-8,75,2)+cabinet(x+w/2,470,w/2-8,75,20)}
+function popperToy(x,y){return `<g class="xtoy" data-type="popper" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})" style="cursor:pointer"><rect x="-16" y="-46" width="32" height="48" fill="transparent"/><g class="shake"><path d="M-8 0 L-12 -30 H12 L8 0Z" fill="${NY.pink}"/><path d="M-10 -10 H10 M-11 -20 H11" stroke="${NY.goldL}" stroke-width="2.4"/><path d="M-12 -30 Q0 -38 12 -30" fill="${NY.gold}"/><path d="M0 -34 q2 -6 6 -8" stroke="${NY.goldL}" stroke-width="1.6" fill="none"/></g></g>`}
+function alarmToy(x,y){return `<g class="xtoy" data-type="alarm" transform="translate(${x} ${y})" style="cursor:pointer"><rect x="-22" y="-46" width="44" height="48" fill="transparent"/><g class="shake"><circle cx="-11" cy="-34" r="7" fill="${NY.gold}"/><circle cx="11" cy="-34" r="7" fill="${NY.gold}"/><line x1="-12" y1="0" x2="-8" y2="-8" stroke="${NY.navy}" stroke-width="2.4"/><line x1="12" y1="0" x2="8" y2="-8" stroke="${NY.navy}" stroke-width="2.4"/>`+
+  `<circle cx="0" cy="-20" r="15" fill="${NY.pink}"/><circle cx="0" cy="-20" r="11.5" fill="#fffdf6"/><line x1="0" y1="-20" x2="0" y2="-28" stroke="${NY.navy}" stroke-width="2" stroke-linecap="round"/><line x1="0" y1="-20" x2="5" y2="-18" stroke="${NY.navy}" stroke-width="2" stroke-linecap="round"/></g></g>`}
+
+/* ---------- New Year rooms ---------- */
+function sceneParty(t){
+  let s=room({wall:'#353c63',floor:'#6b4a3a',base:'#2a3052'})+`<rect x="${WX0}" y="0" width="${WW}" height="545" fill="url(#warmWall)"/>`+nightWindow(380,100,190,290)+boucle(40,556)+sideboard(360,230)+bin(30,640)+popperToy(582,456);
+  const yr=NYEAR.split('');
+  const sl=[...yr.map((d,i)=>({x:72+i*48,y:330,w:48,h:70,kind:'num'+d})),{x:200,y:150,w:296,h:70,kind:'nybanner'},
+    {x:100,y:548,w:36,h:48,kind:'partyhat',v:0},{x:150,y:548,w:36,h:48,kind:'partyhat',v:1},{x:345,y:548,w:80,h:140,kind:'balloons',v:0},
+    {x:230,y:648,w:300,h:52,kind:'nyrug',layer:0},{x:30,y:640,w:84,h:92,kind:'trash',bin:true}];
+  if(t>=2)sl.push({x:360,y:210,w:58,h:130,kind:'discoball'},{x:400,y:456,w:70,h:48,kind:'cupcakes'},{x:452,y:456,w:30,h:70,kind:'fizz'},{x:496,y:456,w:46,h:48,kind:'flutes'},{x:122,y:446,w:62,h:56,kind:'pillow',v:40},{x:178,y:446,w:62,h:56,kind:'pillow',v:41});
+  if(t>=3)sl.push({x:546,y:456,w:42,h:48,kind:'popcorn'},{x:310,y:330,w:66,h:66,kind:'nyclock'},{x:206,y:548,w:42,h:52,kind:'letterK',v:4},{x:200,y:548,w:36,h:48,kind:'partyhat',v:2,skip:true});
+  if(t>=4)sl.push({x:28,y:160,w:60,h:100,kind:'streamers',v:0},{x:475,y:80,w:304,h:48,kind:'lights'},{x:590,y:560,w:60,h:100,kind:'streamers',v:1,skip:true});
+  return {furn:s+WINGS.nyParty(),front:coffee(150,632),top:kachori(232,470,.66),trash:[1,2,2,3][t-1],trashV:40,binMsg:'That is party rubbish. It goes in the bin.',spill:[[370,580,456]],slots:sl.filter(o=>!o.skip)}}
+function sceneResolve(t){
+  let s=room({wall:'#f3ead9',floor:'#c9a982',base:'#e6dccb'})+wallWindow(40,110,120,170)+beam(40,160,220,520)+floatShelf(220,250,330)+panel(200,406,370,14)+drawers(210,420,120,125,3)+cabinet(450,420,112,125,22)+alarmToy(546,406)+bin(590,638);
+  const sl=[{x:262,y:406,w:64,h:24,kind:'planner'},{x:420,y:406,w:34,h:30,kind:'mug'},{x:100,y:392,w:68,h:88,kind:'calendar'},{x:150,y:562,w:70,h:34,kind:'sneakers'},{x:80,y:612,w:76,h:30,kind:'yogamat'},
+    {x:262,y:250,w:62,h:58,kind:'books',v:1},{x:470,y:250,w:42,h:52,kind:'letterK',v:4},{x:360,y:644,w:214,h:30,kind:'rug',back:true},{x:590,y:638,w:84,h:92,kind:'trash',bin:true}];
+  if(t>=2)sl.push({x:340,y:406,w:80,h:52,kind:'laptop'},{x:470,y:406,w:30,h:48,kind:'pencup'},{x:320,y:250,w:46,h:68,kind:'plant',v:0},{x:372,y:250,w:40,h:54,kind:'resjar'},{x:104,y:640,w:56,h:24,kind:'dumbbell'},{x:30,y:612,w:26,h:58,kind:'bottle'});
+  if(t>=3)sl.push({x:380,y:612,w:140,h:170,kind:'chair'},{x:400,y:180,w:104,h:82,kind:'visionboard'},{x:420,y:250,w:40,h:50,kind:'frame'},{x:528,y:250,w:56,h:44,kind:'trailing'});
+  if(t>=4)sl.push({x:190,y:600,w:56,h:230,kind:'floorlamp'},{x:505,y:640,w:116,h:78,kind:'pouf'},{x:505,y:566,w:60,h:50,kind:'headphones',after:'pouf'},{x:262,y:166,w:76,h:62,kind:'wallart',v:1});
+  return {furn:s+WINGS.nyDay(),top:kachori(100,290,.6),trash:[1,2,2,3][t-1],trashV:40,binMsg:'That is left over from last night. It goes in the bin.',spill:[[210,560,406]],slots:sl}}
+Object.assign(WINGS,{
+ nyParty:()=>artFrame(-110,300,64,84,NY.gold,'arch','#fffdf6')+artFrame(-200,268,52,64,NY.navy,'sun')+`<g transform="translate(-330 300)">${IT.balloons.d(1)}</g><g transform="translate(-260 220)">${IT.streamers.d(0)}</g>`+pampas(-90,548)+
+   artFrame(700,300,64,84,NY.navy,'lines')+artFrame(790,268,52,64,NY.gold,'arch','#fffdf6')+`<g transform="translate(930 540)">${IT.balloons.d(2)}</g><g transform="translate(860 220)">${IT.streamers.d(1)}</g>`+pampas(700,548),
+ nyDay:()=>artFrame(-110,300,64,84,'#9c7550','mountain')+artFrame(-200,268,52,64,'#2f3436','sun')+pampas(-90,548)+ladder(-290,548,NY.teal)+
+   artFrame(700,300,64,84,'#2f3436','leaf')+artFrame(790,268,52,64,'#9c7550','arch')+pampas(700,548)+ladder(950,548,NY.pink)
+});
+if(NEWYEAR.levels){
+  COLS.push({name:"Kachori's Countdown Party",sub:'Gold balloons, a disco ball and the big countdown',season:'newyear'},{name:"Kachori's New Year's Day",sub:'A fresh planner, new trainers and big plans',season:'newyear'});
+  const ci=COLS.length-2;
+  [['Ten Minutes to Midnight','The year in gold balloons and the banner'],['Disco Ball','Cupcakes, fizz and cushions'],['The Countdown','A clock, popcorn and her K'],['Happy New Year!','Streamers, lights and the whole party']]
+    .forEach(([n,sb],i)=>LEVELS.push({id:'nyp'+(i+1),col:ci,name:n,sub:sb,build:()=>sceneParty(i+1),seed:911+i*7,guided:i<2,tier:TIERS[i],wins:KWIN}));
+  [['Fresh Start','A planner, a calendar and new trainers'],['Big Plans','A resolution jar and a desk to sort'],['Vision Board','Pictures of everything she wants this year'],['Resolution Kept','Every last thing in its place']]
+    .forEach(([n,sb],i)=>LEVELS.push({id:'nyr'+(i+1),col:ci+1,name:n,sub:sb,build:()=>sceneResolve(i+1),seed:1013+i*9,guided:i<2,tier:TIERS[i],wins:KWIN}));
+  Object.assign(TALES,{
+   nyp1:["The party starts at nine. The gold number balloons arrived at eight. Kachori had popped two of them by half past.",
+    `The year is spelled out in gold above the sofa. Kachori sits under it like she ordered the balloons herself.`],
+   nyp2:["A disco ball! It throws little lights all over the room, and Kachori chased every one of them, straight through the snack table.",
+    "The cupcakes are back and the disco ball is spinning. Kachori has decided she prefers the lights she can't catch."],
+   nyp3:["Everyone was watching the clock, so nobody was watching Kachori. The popcorn did not make it to midnight.",
+    "Ten, nine, eight... the room is ready and Kachori is front and centre for the countdown."],
+   nyp4:["At midnight, someone pulled a party popper. Kachori launched off the sofa, and the party went with her.",
+    "Happy New Year from Kachori! She is wearing a party hat and pretending she hates it. She does not."],
+   nyr1:["New year, new Kachori. Her first resolution was to knock fewer things over. It lasted until 9:04 in the morning.",
+    "Planner out, trainers by the door. Kachori approves of fresh starts, as long as breakfast is on time."],
+   nyr2:["Kachori read the resolution jar. Every note said 'more treats'. She tipped it over to check for more.",
+    "The desk is sorted and the jar is back on the shelf. Every note in it still says more treats."],
+   nyr3:["Someone pinned pictures of travel and books to the vision board. Kachori pinned herself to it, then fell off with everything else.",
+    "The board is up again. There's a photo of Kachori in the middle now. Nobody remembers adding it."],
+   nyr4:["The alarm went off at six for a morning run. Kachori was against this, so she buried the trainers under the yoga mat.",
+    "Every resolution has a place, and Kachori's is simple: sleep in, every day. She's already keeping it."]});
+  LEVELS.forEach(l=>{const t=TALES[l.id];if(t&&!l.intro){l.intro=t[0];l.outro=t[1]}});
+}
+const NYSTORY=`It's Kachori's first New Year's Eve. There are balloons shaped like numbers, a ball made of mirrors, and everyone keeps shouting at the clock. Help her throw the party, then get the new year off to a tidy start.`;
+const POPS=['Pop! Kachori is under the sofa now.','Confetti everywhere. Kachori is not amused.','Kachori stares at the confetti. Then pounces.'];
+const ALARMS=["Kachori's resolution: sleep in.",'Brrring! Kachori puts a paw on it.','Five more minutes, says Kachori.'];
+function confetti(x,y,n,spread){const cs=[NY.pink,NY.gold,NY.teal,NY.purple,NY.goldL,'#fff'];for(let i=0;i<n;i++)spark(x+(Math.random()-.5)*(spread||0),y,(Math.random()-.5)*5,-(2+Math.random()*5),cs[i%cs.length],70+Math.random()*50,2.2)}
+function confettiRain(){if(RM||!G)return;const v=G.view;for(let i=0;i<90;i++)setTimeout(()=>spark(v.x0+Math.random()*v.w,-6,(Math.random()-.5)*1.2,Math.random()*1.5,[NY.pink,NY.gold,NY.teal,NY.purple,NY.goldL][i%5],140,2.4),i*25)}
+function nyToy(el){const t=el.dataset.type;
+  if(t==='popper'){el.classList.add('ring');blip(180,60,.12,'square',.08);setTimeout(()=>crackle(6),80);if(!RM)confetti(+el.dataset.x,+el.dataset.y-34,40,4);toast(POPS[(Math.random()*POPS.length)|0]);setTimeout(()=>{el.classList.remove('ring');delete el.dataset.busy},900)}
+  if(t==='alarm'){el.classList.add('ring');for(let i=0;i<10;i++)setTimeout(()=>blip(i%2?1900:1600,i%2?1900:1600,.05,'square',.03),i*70);toast(ALARMS[(Math.random()*ALARMS.length)|0]);setTimeout(()=>{el.classList.remove('ring');delete el.dataset.busy},900)}}
+{const _p=playToy;playToy=function(el){if(el.dataset.type==='popper'||el.dataset.type==='alarm'){if(el.dataset.busy)return;el.dataset.busy='1';return nyToy(el)}return _p(el)}}
+
+
 /* ================= play logging (GoatCounter) =================
    Set GC_CODE to your GoatCounter site code to switch logging on.
    It only runs on the public GitHub Pages link, never inside Claude. */
@@ -1185,12 +1343,13 @@ let TAB=loadTab();
 const STORIES={
   xmas:btn=>`<section class="story xstory"><div class="snowbg"></div><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">${XMAS.look?'New for Christmas · ':''}two rooms, eight levels</span><h2>Kachori's First Christmas</h2><p>${XSTORY}</p>${btn}</div></section>`,
   diwali:btn=>`<section class="story dstory"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}<g transform="translate(26 0) scale(.7)">${IT.diya.d(0)}</g></svg><div class="tx"><span class="lvl">Two rooms, eight levels</span><h2>Kachori's First Diwali</h2><span class="dlh">शुभ दीपावली</span><p>${DSTORY}</p>${btn}</div></section>`,
+  newyear:btn=>`<section class="story nystory"><div class="sparkbg"></div><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">${NEWYEAR.look?'New for '+NYEAR+' · ':''}two rooms, eight levels</span><h2>Kachori's New Year</h2><p>${NYSTORY}</p>${btn}</div></section>`,
   kachori:btn=>`<section class="story"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">Her own rooms · eight levels</span><h2>Kachori's Paradise</h2><p>${KSTORY}</p>${btn}</div></section>`,
   classic:btn=>`<section class="story"><div class="tx"><span class="lvl">Where it all started · twelve levels</span><h2>Classic Rooms</h2><p>Desks, cosy nooks and a lot of colour. Kachori has tested every shelf in all three.</p>${btn}</div></section>`};
 function playBtn(ids,best){if(!ids.length)return '';const nx=ids.find(i=>!best[LEVELS[i].id]),done=ids.filter(i=>best[LEVELS[i].id]).length,next=nx??ids[0];
   const label=nx===undefined?'Play again: '+LEVELS[next].name:(done?'Continue: ':'Start: ')+LEVELS[nx].name;return `<button class="btn primary go" data-play="${next}">${label}</button>`}
 function renderHome(){const best=load();
-  const strip=$('toranStrip');if(strip){const on=DIWALI.look||XMAS.look;strip.toggleAttribute('hidden',!on);if(on&&!strip.innerHTML)strip.innerHTML=DIWALI.look?festoon(4):pineSwag(4)}
+  const strip=$('toranStrip');if(strip){const on=DIWALI.look||XMAS.look||NEWYEAR.look;strip.toggleAttribute('hidden',!on);if(on&&!strip.innerHTML)strip.innerHTML=DIWALI.look?festoon(4):XMAS.look?pineSwag(4):tinselSwag(4)}
   const lvIn=g=>LEVELS.map((l,i)=>i).filter(i=>COLS[LEVELS[i].col].group===g);
   $('tabs').innerHTML=GORDER.map(g=>{const ids=lvIn(g.id),done=ids.filter(i=>best[LEVELS[i].id]).length;
     return `<button class="tab" role="tab" data-g="${g.id}" aria-selected="${g.id===TAB}">${g.name}${g.season&&!done?'<span class="new">New</span>':`<small>${done}/${ids.length}</small>`}</button>`}).join('');
@@ -1240,7 +1399,8 @@ function startLevel(i){
   $('iCat').innerHTML=kachori(0,0,1);$('iTier').textContent=lv.tier+' · '+COLS[lv.col].name;$('iTitle').textContent=lv.name;$('iText').textContent=lv.intro||'';
   $('intro').hidden=!lv.intro;if(!lv.intro)startHint();
 }
-function startHint(){if(G&&/^xm/.test(G.lv.id)){toast(G.lv.id.startsWith('xmt')?'Tip: tap the sleigh bells.':'Tip: shake the snow globe on the shelf.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}
+function startHint(){if(G&&/^ny/.test(G.lv.id)){toast(G.lv.id.startsWith('nyp')?'Tip: tap the party popper.':'Tip: tap the alarm clock on the desk.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}
+  if(G&&/^xm/.test(G.lv.id)){toast(G.lv.id.startsWith('xmt')?'Tip: tap the sleigh bells.':'Tip: shake the snow globe on the shelf.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}
   if(G&&/^dw/.test(G.lv.id)){toast('Tip: tap the firecrackers. Kachori will not approve.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}toast(G&&G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.')}
 function updateMeter(){$('fill').style.width=(G.done/G.total*100)+'%';$('count').textContent=`${G.done} / ${G.total} tidy`}
 function startClock(){if(G.running)return;G.running=true;const t0=Date.now()-G.t*1000;timer=setInterval(()=>{G.t=Math.floor((Date.now()-t0)/1000);$('clock').textContent=fmt(G.t)},500)}
@@ -1299,8 +1459,8 @@ function sparkle(x,y){const fx=svg.querySelector('#fx');if(RM)return;let h='';
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;fx.appendChild(g);setTimeout(()=>g.remove(),600)}
 function win(){
   G.won=true;clearInterval(timer);G.hintOn=false;showGhosts(()=>false);
-  if(/^dw/.test(G.lv.id)||(DIWALI.look&&!/^xm/.test(G.lv.id)))setTimeout(fireworks,900);
-  else if(/^xm/.test(G.lv.id)||XMAS.look)setTimeout(snowfall,700);
+  {const id=G.lv.id,fx=/^dw/.test(id)?'dw':/^xm/.test(id)?'xm':/^ny/.test(id)?'ny':DIWALI.look?'dw':XMAS.look?'xm':NEWYEAR.look?'ny':'';
+   if(fx==='dw')setTimeout(fireworks,900);if(fx==='xm')setTimeout(snowfall,700);if(fx==='ny'){setTimeout(fireworks,900);setTimeout(confettiRain,500)}}
   setTimeout(()=>{svg.classList.add('lit');blip(523,784,.25,'sine',.1);setTimeout(()=>blip(784,1046,.3,'sine',.08),180)},250);
   const pen=G.miss+G.hints,stars=pen<=1?3:pen<=4?2:1;levelsDone++;
   track('finish/'+G.lv.id,`Finished: ${G.lv.name}`);track('finish-time/'+bucket(G.t),'Room time: '+bucket(G.t));

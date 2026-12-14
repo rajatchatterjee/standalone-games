@@ -1,7 +1,7 @@
 {
   "name": "Tidy Corners",
   "short_name": "Tidy Corners",
-  "description": "A cosy room-tidying game with thirty-six levels, starring Kachori the cat.",
+  "description": "A cosy room-tidying game with forty-four levels, starring Kachori the cat.",
   "id": "./tidy-corners.html",
   "start_url": "./tidy-corners.html?source=app",
   "scope": "./",
