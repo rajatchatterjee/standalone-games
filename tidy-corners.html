@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tidy Corners">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="A cosy room-tidying game with twenty levels, starring Kachori the cat.">
+<meta name="description" content="A cosy room-tidying game with thirty-six levels, starring Kachori the cat.">
 <style>html{box-sizing:border-box;color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Tidy Corners</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -132,7 +132,6 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (max-width:520px){
   .bar h2{font-size:19px}
   .tools .btn{padding:6px 10px}
-  .rooms{grid-template-columns:1fr 1fr;gap:10px}
   .room .nm{font-size:16px}
   .room .meta{padding:10px}
 }
@@ -155,7 +154,41 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @keyframes flick{0%{transform:scale(1,1)}50%{transform:scale(.88,1.12)}100%{transform:scale(1.06,.92)}}
 .wheel.spin{animation:whirl .25s linear infinite}
 @keyframes whirl{to{stroke-dashoffset:-20}}
-.cracker:hover{filter:brightness(1.15)}
+.cracker:hover,.xtoy:hover{filter:brightness(1.12)}
+/* ---------- Christmas look (html.xmas) ---------- */
+:root.xmas{--bg:#eef1ea;--panel:#fbfcf8;--line:#d4dccf;--accent:#b91c1c;--accent-soft:#f5dcd5;--stage:#e2e9e1;--muted:#56665c}
+@media (prefers-color-scheme: dark){:root.xmas:not([data-theme="light"]){--bg:#111a15;--panel:#1a251f;--line:#2f3f35;--accent:#ef6b5e;--accent-soft:#3a201d;--stage:#0c120f;--muted:#a3b2a8;color-scheme:dark}}
+:root.xmas[data-theme="dark"]{--bg:#111a15;--panel:#1a251f;--line:#2f3f35;--accent:#ef6b5e;--accent-soft:#3a201d;--stage:#0c120f;--muted:#a3b2a8;color-scheme:dark}
+.xstory{background:linear-gradient(135deg,#14482a,#1f6b3a 55%,#8f1c22);color:#fdf6ea;border:none;position:relative;overflow:hidden}
+.xstory p{color:#e8efe4}.xstory .lvl{color:#f4cf5a}.xstory h2{color:#fff}
+.xstory .btn.primary{background:#fff;border-color:#fff;color:#8f1c22}
+.snowbg{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 70% 10%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 70%,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 85% 60%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 10% 85%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 55% 45%,#fff 50%,transparent 51%);background-size:180px 180px;opacity:.55;animation:snowfall 9s linear infinite}
+@keyframes snowfall{from{background-position:0 0}to{background-position:30px 180px}}
+.xstory>*:not(.snowbg){position:relative}
+.xtoy.ring .swing{transform-box:view-box;transform-origin:0 -14px;animation:bellswing .3s ease-in-out 4 alternate}
+.xtoy[data-type="globe"].ring .shake{transform-box:fill-box;transform-origin:50% 100%;animation:gshake .12s ease-in-out 6 alternate}
+.xtoy .swing,.xtoy .shake{transform-box:fill-box}
+@keyframes bellswing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes gshake{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+/* ---------- tidy room picker: one section at a time ---------- */
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0;background:var(--bg)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s}
+.tab:hover{border-color:var(--accent)}
+.tab small{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tab[aria-selected="true"] small{color:inherit;opacity:.7}
+.tab .new{font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:99px;padding:2px 6px}
+.story .go{margin-top:12px}
+.prog{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.colhead .sub2{font-size:14px;color:var(--muted)}
+@media (max-width:759px){
+  .rooms{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 0 8px;scrollbar-width:none}
+  .rooms::-webkit-scrollbar{display:none}
+  .rooms .room{flex:0 0 46%;scroll-snap-align:start}
+  .colhead{flex-wrap:nowrap;align-items:center}.colhead .sub2{display:none}
+  .colhead h2{font-size:21px}
+}
 @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
 </style>
 </head>
@@ -177,6 +210,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <li><b>3</b>Rubbish goes in the wire bin</li>
     </ol>
     <div class="install" id="install" hidden><div class="itx"><b>Play it like an app</b><span id="installMsg">Add Tidy Corners to your home screen. It opens full screen and works offline.</span></div><button class="btn primary" id="installBtn" hidden>Install</button></div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Room collections"></nav>
     <div class="cols" id="rooms"></div>
     <p class="foot">Fewer wrong drops and hints earn more stars. Works with a mouse or a finger.</p>
   </div>
@@ -235,8 +269,13 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
    DIWALI.look   : festive colours, marigold garlands, fireworks, Kachori's marigold collar
    DIWALI.levels : the two Diwali rooms (8 levels)
    Set both to false to go back to the normal game. */
-const DIWALI={look:true,levels:true};
+const DIWALI={look:false,levels:true};
+/* XMAS.look   : snowy colours, pine garlands, snowfall, Kachori's Santa hat
+   XMAS.levels : the two Christmas rooms (8 levels)
+   Only switch on one season's look at a time. */
+const XMAS={look:true,levels:true};
 if(DIWALI.look)document.documentElement.classList.add('diwali');
+if(XMAS.look)document.documentElement.classList.add('xmas');
 /* ================= palette & primitives ================= */
 const C={teal:'#4f7c86',clay:'#c7774f',mustard:'#dfae4b',navy:'#3e5168',sage:'#7f9c86',blush:'#e3a99a',
   leaf:'#4f7f45',leafL:'#7fad62',pot:'#efe9df',terra:'#c46d4a',wood:'#c8a27a',woodD:'#9c7550',paper:'#f4f1ea',ink:'#3a3f44'};
@@ -265,6 +304,7 @@ function room(o){
   for(const y of [565,592,626,668,722,790,872])s+=`<line x1="${WX0}" y1="${y}" x2="${WX0+WW}" y2="${y}" stroke="rgba(0,0,0,.07)" stroke-width="1.2"/>`;
   s+=R(WX0,535,WW,10,o.base||'#d9d2c6')+R(WX0,545,WW,3,'rgba(0,0,0,.08)');
   if(DIWALI.look&&!o.noFestoon)s+=festoon(o.ceiling?30:6);
+  else if(XMAS.look&&!o.noFestoon)s+=pineSwag(o.ceiling?30:6);
   return s}
 function curtainWindow(x,w){
   let s=R(x,24,w,500,'#fff3d2')+`<ellipse cx="${x+60}" cy="380" rx="90" ry="150" fill="#fffbe9" opacity=".8"/>`;
@@ -393,7 +433,7 @@ const $=id=>document.getElementById(id);
 function rngOf(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const tf=p=>`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.r.toFixed(1)}) scale(${p.s.toFixed(3)})`;
 const DEFS=`<defs><linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".04"/></linearGradient>
-<linearGradient id="beamG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient><radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a1c10" stop-opacity=".22"/></radialGradient><pattern id="stripeP" width="26" height="10" patternUnits="userSpaceOnUse"><rect width="26" height="10" fill="#f6f3ec"/><rect width="13" height="10" fill="#2a3ea6"/></pattern><pattern id="checkP" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#f3ecdc"/><rect width="12" height="6" fill="#2f47b5"/><rect x="12" y="6" width="12" height="6" fill="#2f47b5"/></pattern><pattern id="ginghamP" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f4ebdc"/><rect width="7" height="14" fill="rgba(176,140,98,.35)"/><rect width="14" height="7" fill="rgba(176,140,98,.35)"/></pattern><pattern id="ginghamR" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fbeef0"/><rect width="5" height="10" fill="rgba(196,42,60,.45)"/><rect width="10" height="5" fill="rgba(196,42,60,.45)"/></pattern><clipPath id="roomClip"><rect width="600" height="640"/></clipPath><radialGradient id="warmWall" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffb35c" stop-opacity=".28"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient><radialGradient id="warmG"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>`;
+<linearGradient id="beamG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient><radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a1c10" stop-opacity=".22"/></radialGradient><pattern id="stripeP" width="26" height="10" patternUnits="userSpaceOnUse"><rect width="26" height="10" fill="#f6f3ec"/><rect width="13" height="10" fill="#2a3ea6"/></pattern><pattern id="checkP" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#f3ecdc"/><rect width="12" height="6" fill="#2f47b5"/><rect x="12" y="6" width="12" height="6" fill="#2f47b5"/></pattern><pattern id="ginghamP" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f4ebdc"/><rect width="7" height="14" fill="rgba(176,140,98,.35)"/><rect width="14" height="7" fill="rgba(176,140,98,.35)"/></pattern><pattern id="ginghamR" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fbeef0"/><rect width="5" height="10" fill="rgba(196,42,60,.45)"/><rect width="10" height="5" fill="rgba(196,42,60,.45)"/></pattern><pattern id="plaidP" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#b91c1c"/><rect width="12" height="24" fill="rgba(20,72,42,.55)"/><rect width="24" height="12" fill="rgba(20,72,42,.45)"/><path d="M6 0V24M0 6H24" stroke="#f4cf5a" stroke-width="1" opacity=".6"/></pattern><clipPath id="roomClip"><rect width="600" height="640"/></clipPath><radialGradient id="warmWall" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffb35c" stop-opacity=".28"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient><radialGradient id="warmG"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>`;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NOSH=new Set(['wallart','trailing','rug']);
 function body(k,v){const d=IT[k];return (NOSH.has(k)?'':`<ellipse cx="0" cy="0" rx="${Math.max(8,d.w*.46)}" ry="3.4" fill="rgba(40,30,20,.16)"/>`)+d.d(v)}
@@ -403,7 +443,7 @@ function makeItems(lv,sc,view={x0:0,w:600}){const rng=rngOf(lv.seed),items=[];
   for(let t=0;t<sc.trash;t++)items.push({kind:'trash',v:(sc.trashV||0)+t});
   items.forEach(it=>{const k=it.kind;let p={x:60+rng()*480,y:578+rng()*52,r:(rng()-.5)*80,s:1};
     if(['chair','floorplant','beanbag','pouf','sidetable','redtable'].includes(k))p.r=(rng()-.5)*36;
-    if(['shagrug','juterug','checkrug','dhurrie','rangoli'].includes(k)){p.r=(rng()-.5)*14;p.x=170+rng()*260;p.y=626}
+    if(['shagrug','juterug','checkrug','dhurrie','rangoli','xrug','xgarland'].includes(k)){p.r=(rng()-.5)*14;p.x=170+rng()*260;p.y=626}
     if(k==='rug'){p.r=(rng()-.5)*16;p.x=160+rng()*280;p.y=624}
     if(k==='tree'||k==='arclamp'){const left=rng()<.5;p.r=left?-76:76;p.x=left?300+rng()*150:150+rng()*150;p.y=605+rng()*20}
     if(k==='floorlamp'){const left=rng()<.5;p.r=left?-80:80;p.x=left?270+rng()*170:140+rng()*170;p.y=605+rng()*20}
@@ -927,6 +967,176 @@ function ignite(el){if(el.dataset.busy)return;el.dataset.busy='1';const t=el.dat
   if(Math.random()<.6)setTimeout(()=>toast(SCARED[(Math.random()*SCARED.length)|0]),500)}
 
 
+/* ================================================================
+   CHRISTMAS SEASON — everything Christmassy lives in this block.
+   To revert: set XMAS.look and/or XMAS.levels to false (top of script).
+   ================================================================ */
+const XC={red:'#c0262d',redD:'#8f1c22',green:'#1f6b3a',greenD:'#14482a',pine:'#2a5e3c',pineL:'#3f7d4f',gold:'#d4a017',goldL:'#f4cf5a',cream:'#fbf5ea',snow:'#f8fafc',silver:'#c7d0da',blue:'#3b6fb6',brick:'#a2533b',brickD:'#7d3c2a'};
+function bauble(x,y,r,c){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${(x-r*.35).toFixed(1)}" cy="${(y-r*.35).toFixed(1)}" r="${(r*.32).toFixed(1)}" fill="#fff" opacity=".55"/>`}
+function pineSwag(y0){let s='';const span=120,sag=18,cs=[XC.red,XC.gold,XC.silver,XC.red,XC.blue];
+  for(let x=WX0;x<WX0+WW;x+=span){const d=`M${x} ${y0} Q${x+span/2} ${y0+sag*2} ${x+span} ${y0}`;
+    s+=`<path d="${d}" stroke="${XC.greenD}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${XC.pineL}" stroke-width="7" fill="none" stroke-dasharray="2 3"/>`;
+    for(let k=1;k<6;k++){const t=k/6,bx=x+span*t,by=y0+(1-(2*t-1)**2)*sag+5;s+=`<circle class="glow" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5" fill="#ffe7a0" fill-opacity=".9"/><ellipse cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" rx="1.8" ry="2.6" fill="${['#fde68a','#fca5a5','#bbf7d0'][k%3]}"/>`}
+    s+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+22}" stroke="${XC.goldL}" stroke-width="1"/>`+bauble(x,y0+30,7,cs[((x-WX0)/span|0)%cs.length])+R(x-2.5,y0+21,5,3,XC.goldL)+bowP(x,y0+2,7,XC.red)}
+  return s}
+/* Kachori's Santa hat and holly collar */
+{const _k=kachori;kachori=function(x,y,sc,peek){const h=_k(x,y,sc,peek);if(!XMAS.look)return h;
+  const hat=`<g transform="rotate(-16 -6 -64)"><path d="M-22 -64 C-20 -84 -8 -99 9 -97 C3 -90 3 -78 8 -66 Z" fill="${XC.red}"/><path d="M-16 -70 C-14 -84 -6 -92 4 -94" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none"/>`+
+    `<rect x="-25" y="-70" width="35" height="9" rx="4.5" fill="#fff" stroke="#e5e0d8"/><circle cx="10" cy="-97" r="5" fill="#fff" stroke="#e5e0d8"/></g>`;
+  const holly=L(-9,-36,2.6,5.4,-60,XC.green)+L(-4,-37.5,2.6,5.4,60,XC.green)+`<circle cx="-6.5" cy="-35" r="1.6" fill="${XC.red}"/><circle cx="-4.4" cy="-34" r="1.4" fill="${XC.red}"/>`;
+  let o=h.replace('<circle cx="0" cy="-32" r="4" fill="#e6b84a"/>',holly+'<circle cx="0" cy="-32" r="4" fill="#e6b84a"/>');
+  const i=o.lastIndexOf('</g>');return o.slice(0,i)+hat+o.slice(i)}}
+
+/* ---------- Christmas items ---------- */
+Object.assign(IT,{
+ ornament:{w:26,h:34,d:v=>{const c=[XC.red,XC.gold,XC.silver,XC.blue,'#7c3aed','#db2777'][v%6];let s=`<path d="M0 -34 q-4 -5 0 -7 q4 2 0 7" stroke="#9ca3af" stroke-width="1" fill="none"/>`+R(-3.5,-31,7,5,XC.goldL,'rx="1"')+bauble(0,-13,13,c);
+   if(v%3===0)s+=`<path d="M-12 -15 q12 -5 24 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".75"/><path d="M-11 -9 q11 -4 22 0" stroke="${XC.goldL}" stroke-width="1.6" fill="none"/>`;
+   if(v%3===1)s+=[-6,0,6].map(x=>`<circle cx="${x}" cy="-12" r="1.5" fill="#fff" opacity=".8"/>`).join('');return s}},
+ xstar:{w:46,h:46,d:()=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?9:22;p+=`${(Math.cos(a)*r).toFixed(1)},${(-24+Math.sin(a)*r).toFixed(1)} `}
+   return `<circle class="glow" cx="0" cy="-24" r="30" fill="#ffe7a0" fill-opacity=".9"/><polygon points="${p}" fill="${XC.gold}" stroke="${XC.goldL}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-5" cy="-29" r="3" fill="#fff" opacity=".55"/>`+R(-3,-4,6,4,XC.goldL)}},
+ stocking:{w:42,h:66,d:v=>{const c=[XC.red,XC.green,'#f3ece0',XC.red][v%4],tr=v%4===2?XC.red:'#fff';
+   let s=`<path d="M-12 -54 V-20 Q-12 -2 6 -2 H14 Q24 -2 22 -10 Q20 -16 10 -18 L8 -54Z" fill="${c}"/>`;
+   if(v%4===1)s+=[-46,-36,-26].map(y=>`<path d="M-12 ${y} H8" stroke="#fff" stroke-width="2.4" stroke-dasharray="3 3"/>`).join('');
+   if(v%4===2)s+=`<path d="M-6 -40 l3 -3 l3 3 l-3 3Z M2 -30 l3 -3 l3 3 l-3 3Z M-6 -22 l3 -3 l3 3 l-3 3Z" fill="${XC.red}"/>`;
+   s+=`<path d="M10 -2 Q20 -2 22 -10 Q20 -16 12 -16 Q10 -8 10 -2Z" fill="${v%4===2?XC.green:'rgba(255,255,255,.85)'}"/>`+R(-16,-66,28,14,tr,'rx="4"')+`<path d="M-2 -66 q-6 -8 0 -10" stroke="${XC.goldL}" stroke-width="1.6" fill="none"/>`;
+   if(v%4===3)s+=TXT(-2,-55,'K',11,XC.red,'Georgia,serif',700);return s}},
+ wreath:{w:82,h:84,d:()=>{let s='';const r=rngOf(9);for(let i=0;i<30;i++){const a=i/30*Math.PI*2;s+=L((Math.cos(a)*29).toFixed(1),(-42+Math.sin(a)*29).toFixed(1),6,13,(a*180/Math.PI+90+r()*40-20).toFixed(0),i%2?XC.pine:XC.pineL)}
+   for(let i=0;i<9;i++){const a=i/9*Math.PI*2+.3;s+=`<circle cx="${(Math.cos(a)*30).toFixed(1)}" cy="${(-42+Math.sin(a)*30).toFixed(1)}" r="3" fill="${XC.red}"/>`}
+   return `<path d="M0 -84 v12" stroke="${XC.redD}" stroke-width="2.4"/>`+s+bowP(0,-12,12,XC.red)+`<path d="M-4 -10 L-10 2 M4 -10 L10 2" stroke="${XC.red}" stroke-width="4" stroke-linecap="round"/>`}},
+ xgift:{w:56,h:52,d:v=>{const [c,r]=[[XC.red,XC.goldL],[XC.green,'#fff'],[XC.gold,XC.red],['#f3ece0',XC.green],[XC.blue,'#e5e7eb']][v%5];
+   let s=R(-24,-38,48,38,c,'rx="2"')+R(-26,-46,52,10,c,'rx="2"')+R(-26,-46,52,3,'rgba(255,255,255,.22)');
+   if(v%5===3)s+=[[-14,-24],[12,-14],[-8,-10],[14,-30]].map(([x,y])=>`<path d="M${x} ${y-4} v8 M${x-4} ${y} h8 M${x-3} ${y-3} l6 6 M${x+3} ${y-3} l-6 6" stroke="${XC.red}" stroke-width="1.2"/>`).join('');
+   return s+R(-4,-46,8,46,r)+bowP(0,-48,10,r)}},
+ candycane:{w:24,h:58,d:()=>`<path d="M4 0 V-42 Q4 -54 -6 -54 Q-14 -54 -14 -46" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M4 0 V-42 Q4 -54 -6 -54 Q-14 -54 -14 -46" stroke="${XC.red}" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-dasharray="4 5"/>`},
+ poinsettia:{w:56,h:64,d:()=>{let s='';for(let i=0;i<6;i++){const a=i*60;s+=`<g transform="rotate(${a} 0 -42)">`+L(0,-56,6,14,0,XC.green)+`</g>`}
+   for(let i=0;i<7;i++){const a=i*51+20;s+=`<g transform="rotate(${a} 0 -42)">`+L(0,-54,5.5,12,0,i%2?XC.red:'#d8343c')+`</g>`}
+   return s+`<circle cx="0" cy="-42" r="3.4" fill="${XC.goldL}"/><path d="M-15 0 L-18 -24 H18 L15 0Z" fill="${XC.gold}"/>`+R(-20,-28,40,6,'#b98912','rx="2"')+`<path d="M-15 -16 H15" stroke="${XC.goldL}" stroke-width="1.4"/>`}},
+ nutcracker:{w:32,h:86,d:()=>R(-10,-8,8,8,'#1f2937')+R(2,-8,8,8,'#1f2937')+R(-9,-30,18,22,'#1e3a8a')+R(-11,-52,22,24,XC.red,'rx="2"')+`<path d="M-11 -44 H11 M-11 -38 H11" stroke="${XC.goldL}" stroke-width="1.6"/>`+R(-14,-50,4,16,XC.red,'rx="2"')+R(10,-50,4,16,XC.red,'rx="2"')+
+   R(-8,-66,16,15,'#f6d3b3','rx="3"')+R(-8,-58,16,7,'#fff','rx="2"')+`<circle cx="-3" cy="-62" r="1.2" fill="#1f2937"/><circle cx="3" cy="-62" r="1.2" fill="#1f2937"/>`+R(-9,-84,18,19,'#1f2937','rx="3"')+R(-10,-68,20,3,XC.goldL)+`<circle cx="0" cy="-86" r="2.6" fill="${XC.goldL}"/>`},
+ xcandle:{w:38,h:56,d:()=>`<circle class="glow" cx="0" cy="-46" r="18" fill="#ffe7a0"/><g class="flame"><path d="M0 -56 q5 7 0 11 q-5 -4 0 -11Z" fill="#f59e0b"/></g><line x1="0" y1="-45" x2="0" y2="-41" stroke="#3a3f44" stroke-width="1.4"/>`+
+   R(-7,-41,14,33,XC.red,'rx="2"')+R(-7,-41,14,4,'rgba(255,255,255,.25)','rx="2"')+`<ellipse cx="0" cy="-6" rx="17" ry="5" fill="${XC.gold}"/>`+L(-10,-9,4,8,-70,XC.green)+L(10,-9,4,8,70,XC.green)+`<circle cx="-2" cy="-9" r="2" fill="${XC.red}"/><circle cx="2.5" cy="-8" r="2" fill="${XC.red}"/>`},
+ gingerhouse:{w:72,h:66,d:()=>{let s=R(-28,-34,56,34,'#b8733f','rx="2"')+`<path d="M-34 -32 L0 -64 L34 -32Z" fill="#9a5a2e"/><path d="M-36 -32 L0 -66 L36 -32" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/>`;
+   for(let i=0;i<5;i++)s+=`<circle cx="${-20+i*10}" cy="-30" r="2.6" fill="${[XC.red,XC.green,XC.gold][i%3]}"/>`;
+   return s+R(-7,-20,14,20,'#7a3f1c','rx="6"')+R(-22,-26,10,10,'#fde68a')+R(12,-26,10,10,'#fde68a')+`<path d="M-22 -26 h10 v10 h-10Z M12 -26 h10 v10 h-10Z" stroke="#fff" stroke-width="1.6" fill="none"/>`+`<path d="M-28 -6 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" stroke="#fff" stroke-width="2" fill="none"/>`}},
+ cookies:{w:60,h:22,d:()=>`<ellipse cx="0" cy="-5" rx="29" ry="6" fill="#e5e7eb"/><ellipse cx="0" cy="-7" rx="29" ry="6" fill="#fff" stroke="#d1d5db"/>`+
+   [[-14,-11],[0,-13],[14,-11],[-6,-17],[8,-17]].map(([x,y],i)=>i%2?`<path d="M${x} ${y-7} l2 4 h4 l-3 3 l1 4 l-4 -2 l-4 2 l1 -4 l-3 -3 h4Z" fill="#c98a4b" stroke="#a86a32" stroke-width=".6"/>`:`<circle cx="${x}" cy="${y}" r="6.5" fill="#d9a066"/><circle cx="${x-2}" cy="${y-1}" r="1.2" fill="#5b3a1e"/><circle cx="${x+2}" cy="${y+1.5}" r="1.2" fill="#5b3a1e"/>`).join('')},
+ milk:{w:24,h:42,d:()=>`<path d="M-9 0 L-11 -40 H11 L9 0Z" fill="rgba(220,235,240,.55)" stroke="rgba(150,175,185,.9)" stroke-width="1.2"/><path d="M-9 -1 L-10.6 -30 H10.6 L9 -1Z" fill="#fdfdfb"/><path d="M-6 -28 V-6" stroke="rgba(255,255,255,.9)" stroke-width="2"/>`},
+ cocoa:{w:34,h:34,d:()=>`<path d="M10 -20 q9 0 9 7 q0 7 -9 7" stroke="${XC.red}" stroke-width="3.2" fill="none"/>`+R(-11,-24,22,24,XC.red,'rx="3"')+R(-11,-14,22,4,'#fff')+`<ellipse cx="0" cy="-24" rx="11" ry="2.6" fill="#6b3f22"/>`+R(-7,-29,6,6,'#fff','rx="1.5"')+R(1,-30,6,6,'#fff','rx="1.5"')+R(-2,-33,5,5,'#fde7f0','rx="1.5"')},
+ xgarland:{w:250,h:44,d:()=>{const d='M-122 -40 Q-62 6 0 -24 Q62 6 122 -40';let s=`<path d="${d}" stroke="${XC.greenD}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${XC.pineL}" stroke-width="8" fill="none" stroke-dasharray="2 3"/>`;
+   [[-90,-18,XC.red],[-58,-10,XC.gold],[-28,-16,XC.silver],[28,-16,XC.red],[58,-10,XC.gold],[90,-18,XC.silver]].forEach(([x,y,c])=>s+=bauble(x,y,5.5,c));
+   return s+bowP(-122,-40,8,XC.red)+bowP(122,-40,8,XC.red)+bowP(0,-24,8,XC.red)}},
+ xrug:{w:300,h:50,d:()=>`<path d="M-150 0 H150 L128 -46 H-128Z" fill="url(#plaidP)" stroke="#fbf5ea" stroke-width="3"/>`+(()=>{let s='';for(let x=-146;x<=146;x+=9)s+=`<line x1="${x}" y1="0" x2="${x}" y2="5" stroke="${XC.cream}" stroke-width="1.6"/>`;return s})()},
+ meowprint:{w:62,h:78,d:()=>R(-31,-78,62,78,XC.redD,'rx="1.5"')+R(-26,-73,52,68,XC.cream)+`<path d="M0 -66 L-14 -40 H14Z" fill="${XC.green}"/><path d="M0 -58 L-11 -36 H11Z" fill="${XC.pineL}"/>`+R(-2,-36,4,5,'#7a4a24')+`<circle cx="0" cy="-67" r="2.4" fill="${XC.gold}"/>`+
+   TXT(0,-20,'Meowy',10,XC.red,'Georgia,serif',700)+TXT(0,-10,'Christmas',8.5,XC.green,'Georgia,serif',700)}
+});
+{const pD=IT.pillow.d;IT.pillow.d=v=>{if(v<13)return pD(v);const sh=`M-27 0 Q-31 -23 -25 -44 Q0 -49 25 -44 Q31 -23 27 0 Q0 4 -27 0Z`;
+  if(v%2)return `<path d="${sh}" fill="url(#plaidP)"/>`;
+  return `<path d="${sh}" fill="${XC.red}"/>`+[0,60,120].map(a=>`<line x1="0" y1="-32" x2="0" y2="-12" stroke="#fff" stroke-width="2" transform="rotate(${a} 0 -22)"/>`).join('')+`<circle cx="0" cy="-22" r="2.4" fill="#fff"/>`}}
+{const kD=IT.letterK.d;IT.letterK.d=v=>v!==3?kD(v):`<path d="M-15 0 V-46 H-5 V-27 L8 -46 H20 L4 -24 L20 0 H8 L-2 -17 L-5 -13 V0 Z" fill="${XC.red}"/><path d="M-13 -44 V-2" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`+L(-12,-46,3,7,-50,XC.green)+L(-6,-47,3,7,50,XC.green)+`<circle cx="-9" cy="-44" r="2" fill="${XC.redD}"/>`}
+{const tD=IT.trash.d;IT.trash.d=v=>{if(v<30)return tD(v);const k=v%3;
+  if(k===0)return `<path d="M-12 -2 L-14 -12 L-7 -20 L5 -21 L13 -13 L11 -3 L2 1Z" fill="${XC.red}"/><path d="M-7 -14 L3 -9 L8 -16 M-5 -5 L4 -10" stroke="${XC.goldL}" stroke-width="1.2" fill="none"/>`;
+  if(k===1)return `<path d="M-14 -3 q6 -14 12 -4 q6 10 12 -6" stroke="${XC.green}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 -13 q4 -4 2 -8" stroke="${XC.green}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  return `<path d="M-12 -4 L-6 -16 H12 V-4Z" fill="#f3ece0" stroke="#d6cab3"/><circle cx="-6" cy="-10" r="1.6" fill="#9ca3af"/><path d="M-6 -10 q-6 4 -10 -2" stroke="${XC.red}" stroke-width="1.2" fill="none"/><path d="M0 -11 H8 M0 -8 H6" stroke="#9ca3af" stroke-width="1"/>`}}
+['wreath','xgarland','xrug','meowprint','stocking','ornament','candycane'].forEach(k=>NOSH.add(k));
+['xrug','xgarland'].forEach(k=>BIGZ.add(k));
+Object.assign(GLOW,{xcandle:[46,90,80,0],xstar:[24,150,130,0]});
+
+/* ---------- Christmas furniture ---------- */
+function bricks(x,y,w,h){let s=R(x,y,w,h,XC.brick);for(let yy=y,r=0;yy<y+h;yy+=12,r++){s+=`<line x1="${x}" y1="${yy}" x2="${x+w}" y2="${yy}" stroke="${XC.brickD}" stroke-width="1.4"/>`;for(let xx=x+(r%2?12:0);xx<x+w;xx+=24)s+=`<line x1="${xx}" y1="${yy}" x2="${xx}" y2="${Math.min(yy+12,y+h)}" stroke="${XC.brickD}" stroke-width="1.4"/>`}return s}
+function fireplace(cx){const x=cx-104;let s=R(cx-96,0,192,330,'rgba(0,0,0,.035)')+R(x,344,208,201,'#f3eee6',EDGE)+R(x+10,354,188,10,'#e8e1d5');
+  s+=`<path d="M${cx-62} 545 V420 Q${cx-62} 396 ${cx-38} 396 H${cx+38} Q${cx+62} 396 ${cx+62} 420 V545Z" fill="#2a1f1a"/>`+bricks(cx-56,404,112,141).replace(/^/,'<g opacity=".35">')+'</g>';
+  s+=`<circle class="flame-glow" cx="${cx}" cy="510" r="48" fill="#ff9a3c" opacity=".28"/>`+R(cx-46,524,92,10,'#5c3317','rx="5"')+R(cx-40,514,80,10,'#7a4a24','rx="5"');
+  s+=`<g class="flame"><path d="M${cx-30} 516 q-6 -26 8 -46 q0 18 10 22 q-2 -26 14 -42 q2 26 14 34 q4 -14 12 -18 q8 22 -4 50Z" fill="#f59e0b"/><path d="M${cx-16} 516 q-2 -16 8 -28 q2 12 8 14 q2 -14 10 -20 q6 18 -2 34Z" fill="#fde68a"/></g>`;
+  s+=R(cx-120,326,240,18,'#fbf8f2',EDGE+' rx="3"')+R(cx-114,344,228,4,'rgba(0,0,0,.1)')+R(cx-116,545,232,14,'#cfc4b6','rx="2"');
+  for(const hx of [cx-70,cx,cx+70])s+=`<path d="M${hx} 344 v6 q0 4 4 3" stroke="${XC.gold}" stroke-width="2.2" fill="none"/>`;return s}
+function bareTree(cx){let s=R(cx-7,560,14,40,'#6b4423');
+  s+=`<path d="M${cx-108} 580 L${cx} 436 L${cx+108} 580 Q${cx} 596 ${cx-108} 580Z" fill="${XC.greenD}"/><path d="M${cx-88} 486 L${cx} 356 L${cx+88} 486 Q${cx} 500 ${cx-88} 486Z" fill="${XC.green}"/><path d="M${cx-64} 404 L${cx} 282 L${cx+64} 404 Q${cx} 416 ${cx-64} 404Z" fill="${XC.pine}"/>`;
+  const r=rngOf(13);for(let i=0;i<46;i++){const yy=300+r()*275,tier=yy>486?[436,580,108]:yy>404?[356,486,88]:[282,404,64],hw=(yy-tier[0])/(tier[1]-tier[0])*tier[2]*.9,xx=cx+(r()*2-1)*hw;s+=`<path d="M${xx.toFixed(1)} ${yy.toFixed(1)} l-6 6 M${xx.toFixed(1)} ${yy.toFixed(1)} l6 6" stroke="${r()<.5?XC.pineL:'#2f7a46'}" stroke-width="2"/>`}
+  let b=`<path d="M${cx-34} 604 L${cx-30} 566 H${cx+30} L${cx+34} 604Z" fill="#cfa66d"/>`;for(let y=572;y<604;y+=7)b+=`<line x1="${cx-32}" y1="${y}" x2="${cx+32}" y2="${y}" stroke="rgba(110,70,30,.28)" stroke-width="1.6"/>`;
+  return s+b+R(cx-36,562,72,6,'#b88d55','rx="2"')}
+function snowWindow(x,y,w,h,night){const sky=night?['#1e2a4a','#3b4f7a']:['#b9cfe0','#e3edf3'];let s=`<defs><linearGradient id="snowSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>`+R(x-10,y-10,w+20,h+20,'#f7f5f0',EDGE)+R(x,y,w,h,'url(#snowSky)');
+  if(night)s+=`<circle cx="${x+w*.75}" cy="${y+44}" r="16" fill="#fef3c7"/><circle cx="${x+w*.75+6}" cy="${y+40}" r="14" fill="${sky[0]}"/>`;
+  s+=`<path d="M${x} ${y+h-56} l26 -22 l22 14 l30 -30 l30 24 l24 -12 l24 18 l${w-156} -16 V${y+h} H${x}Z" fill="${night?'#c7d2e6':'#fff'}"/>`+R(x+40,y+h-82,36,30,night?'#4a3a5a':'#a6705a')+`<path d="M${x+34} ${y+h-80} l24 -18 l24 18Z" fill="#fff"/>`+R(x+52,y+h-72,10,10,night?'#fde68a':'#e6eef3');
+  const r=rngOf(night?88:89);for(let i=0;i<26;i++){const fx=x+6+r()*(w-12),fy=y+r()*h,d=(4+r()*4).toFixed(1);s+=`<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${(1+r()*1.4).toFixed(1)}" fill="#fff" opacity=".9">${RM?'':`<animate attributeName="cy" values="${y};${y+h}" dur="${d}s" begin="-${(r()*8).toFixed(1)}s" repeatCount="indefinite"/>`}</circle>`}
+  return s+R(x+w/2-3,y,6,h,'#f7f5f0')+R(x,y+h*.45,w,5,'#f7f5f0')+R(x-16,y+h+8,w+32,10,'#f1eee8',EDGE)}
+function windowSeat(x,w){return R(x,486,w,59,'#fbf9f6',EDGE)+[0,1,2].map(i=>R(x+8+i*(w-16)/3,494,(w-16)/3-6,44,'#f4f1ec',EDGE)).join('')+R(x-4,470,w+8,16,XC.red,'rx="7"')+R(x-4,480,w+8,6,XC.redD,'rx="3"')}
+function roundTable(cx){return R(cx-6,500,12,40,'#7a4a24')+`<path d="M${cx-46} 545 Q${cx} 528 ${cx+46} 545" stroke="#7a4a24" stroke-width="8" fill="none" stroke-linecap="round"/>`+
+  `<path d="M${cx-124} 470 H${cx+124} L${cx+118} 512 Q${cx} 522 ${cx-118} 512Z" fill="${XC.red}"/><path d="M${cx-118} 506 Q${cx} 516 ${cx+118} 506" stroke="#fff" stroke-width="3" stroke-dasharray="5 4" fill="none"/><ellipse cx="${cx}" cy="470" rx="124" ry="6" fill="#d8343c"/>`}
+function sleighBells(x,y){let b='';for(let i=0;i<5;i++)b+=`<g transform="translate(0 ${i*30})"><circle cx="0" cy="12" r="9" fill="${XC.gold}" stroke="#a87c12"/><path d="M-5 14 h10" stroke="#7c5a10" stroke-width="2"/><circle cx="-3" cy="9" r="2.4" fill="#fff" opacity=".55"/></g>`;
+  return `<g class="xtoy bells" data-type="bells" transform="translate(${x} ${y})" style="cursor:pointer"><rect x="-18" y="-14" width="36" height="182" fill="transparent"/><g class="swing">`+bowP(0,-8,10,XC.red)+R(-4,-4,8,160,XC.redD,'rx="2"')+b+`</g></g>`}
+function snowGlobe(x,y){return `<g class="xtoy" data-type="globe" transform="translate(${x} ${y})" style="cursor:pointer"><rect x="-24" y="-56" width="48" height="58" fill="transparent"/><g class="shake"><path d="M-18 0 L-14 -14 H14 L18 0Z" fill="#7a4a24"/>`+R(-16,-16,32,4,'#9c6a3a','rx="2"')+
+  `<circle cx="0" cy="-36" r="21" fill="rgba(210,230,240,.5)" stroke="rgba(150,175,190,.9)" stroke-width="1.4"/><path d="M-19 -26 Q0 -20 19 -26 Q16 -16 0 -15 Q-16 -16 -19 -26Z" fill="#fff"/><path d="M-4 -24 L2 -40 L8 -24Z" fill="${XC.green}"/>`+R(-14,-32,10,8,XC.red)+`<path d="M-16 -32 l7 -6 l7 6Z" fill="#fff"/>`+
+  `<g class="flakes">`+[[-8,-44],[6,-48],[10,-36],[-12,-38],[0,-30]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="1.3" fill="#fff"/>`).join('')+`</g><path d="M-12 -48 q6 -6 12 -6" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/></g></g>`}
+
+/* ---------- Christmas rooms ---------- */
+function sceneHearth(t){
+  let s=room({wall:'#efe3d2',floor:'#9a6a46',base:'#f4ede2'})+beam(300,400,180,470)+fireplace(200)+bareTree(470)+sleighBells(42,160)+bin(46,636);
+  const sl=[{x:470,y:292,w:52,h:52,kind:'xstar'},{x:415,y:560,w:36,h:42,kind:'ornament',v:0},{x:525,y:562,w:36,h:42,kind:'ornament',v:1},{x:470,y:430,w:36,h:42,kind:'ornament',v:2},{x:470,y:548,w:36,h:42,kind:'ornament',v:3},
+    {x:130,y:414,w:46,h:72,kind:'stocking',v:0},{x:270,y:414,w:46,h:72,kind:'stocking',v:1},{x:200,y:326,w:42,h:52,kind:'letterK',v:3},
+    {x:400,y:618,w:60,h:56,kind:'xgift',v:0},{x:540,y:620,w:60,h:56,kind:'xgift',v:1},{x:250,y:648,w:300,h:52,kind:'xrug',layer:0},{x:46,y:636,w:84,h:92,kind:'trash',bin:true}];
+  if(t>=2)sl.push({x:200,y:270,w:86,h:90,kind:'wreath'},{x:132,y:326,w:40,h:60,kind:'xcandle'},{x:268,y:326,w:40,h:60,kind:'xcandle'},{x:440,y:478,w:36,h:42,kind:'ornament',v:4},{x:505,y:472,w:36,h:42,kind:'ornament',v:5},{x:340,y:568,w:58,h:68,kind:'poinsettia'});
+  if(t>=3)sl.push({x:200,y:414,w:46,h:72,kind:'stocking',v:3},{x:298,y:326,w:34,h:90,kind:'nutcracker'},{x:448,y:384,w:36,h:42,kind:'ornament',v:1},{x:494,y:390,w:36,h:42,kind:'ornament',v:0},{x:460,y:626,w:60,h:56,kind:'xgift',v:2});
+  if(t>=4)sl.push({x:300,y:118,w:304,h:48,kind:'lights'},{x:428,y:520,w:28,h:62,kind:'candycane'},{x:514,y:516,w:28,h:62,kind:'candycane'},{x:102,y:326,w:34,h:90,kind:'nutcracker'},{x:590,y:628,w:60,h:56,kind:'xgift',v:3});
+  return {furn:s+WINGS.xmas(),top:kachori(252,556,.6),trash:[1,2,2,3][t-1],trashV:30,binMsg:'That is wrapping paper. It goes in the bin.',spill:[[90,310,326]],slots:sl}}
+function sceneEve(t){
+  let s=room({wall:'#e9dcc8',floor:'#7a5238',base:'#f4ede2'})+snowWindow(50,100,200,270,true)+windowSeat(30,240)+floatShelf(330,270,240)+roundTable(450)+snowGlobe(548,270)+bin(584,640);
+  const sl=[{x:400,y:470,w:62,h:28,kind:'cookies'},{x:452,y:470,w:28,h:48,kind:'milk'},{x:515,y:470,w:76,h:70,kind:'gingerhouse'},{x:90,y:470,w:62,h:56,kind:'pillow',v:13},{x:160,y:470,w:62,h:56,kind:'pillow',v:14},
+    {x:362,y:270,w:42,h:52,kind:'letterK',v:3},{x:300,y:648,w:300,h:52,kind:'xrug',layer:0},{x:584,y:640,w:84,h:92,kind:'trash',bin:true}];
+  if(t>=2)sl.push({x:150,y:134,w:256,h:50,kind:'xgarland'},{x:86,y:388,w:42,h:60,kind:'xcandle'},{x:214,y:388,w:42,h:60,kind:'xcandle'},{x:352,y:470,w:36,h:36,kind:'cocoa'},{x:296,y:566,w:58,h:68,kind:'poinsettia'});
+  if(t>=3)sl.push({x:412,y:270,w:34,h:90,kind:'nutcracker'},{x:288,y:300,w:66,h:82,kind:'meowprint'},{x:225,y:470,w:62,h:56,kind:'pillow',v:15},{x:500,y:624,w:60,h:56,kind:'xgift',v:4},{x:370,y:626,w:60,h:56,kind:'xgift',v:1});
+  if(t>=4){s+=`<path d="M552 280 v6 q0 4 4 3" stroke="${XC.gold}" stroke-width="2.2" fill="none"/>`;sl.push({x:450,y:226,w:304,h:48,kind:'lights'},{x:490,y:270,w:62,h:58,kind:'books',v:1},{x:552,y:350,w:46,h:72,kind:'stocking',v:3},{x:435,y:628,w:60,h:56,kind:'xgift',v:0})}
+  return {furn:s+WINGS.xmasEve(),top:kachori(150,388,.66),trash:[1,2,2,3][t-1],trashV:30,binMsg:'That is wrapping paper. It goes in the bin.',spill:[[340,560,470],[40,260,470]],slots:sl}}
+ART.tree=(x,y,w,h)=>R(x,y,w,h,'#f3ece0')+`<path d="M${x+w/2} ${y+h*.1} L${x+w*.15} ${y+h*.82} H${x+w*.85}Z" fill="${XC.green}"/>`+[[.42,.5,XC.red],[.6,.66,XC.gold],[.48,.74,XC.red]].map(([a,b,c])=>`<circle cx="${x+w*a}" cy="${y+h*b}" r="2" fill="${c}"/>`).join('')+`<circle cx="${x+w/2}" cy="${y+h*.1}" r="2.6" fill="${XC.gold}"/>`;
+ART.snowflake=(x,y,w,h)=>R(x,y,w,h,'#dbe7f0')+[0,60,120].map(a=>`<line x1="${x+w/2}" y1="${y+h*.2}" x2="${x+w/2}" y2="${y+h*.8}" stroke="#fff" stroke-width="2.2" transform="rotate(${a} ${x+w/2} ${y+h/2})"/>`).join('');
+Object.assign(WINGS,{
+ xmas:()=>artFrame(-110,300,64,84,XC.redD,'tree')+artFrame(-200,268,52,64,'#7a4a24','snowflake')+`<g transform="translate(-330 300)">${IT.wreath.d()}</g>`+`<g transform="translate(-90 548)">${IT.poinsettia.d()}</g><g transform="translate(-260 548)">${IT.xgift.d(2)}</g><g transform="translate(-210 548)">${IT.xgift.d(4)}</g>`+
+   artFrame(700,300,64,84,'#7a4a24','snowflake')+artFrame(790,268,52,64,XC.redD,'tree')+`<g transform="translate(930 300)">${IT.wreath.d()}</g>`+`<g transform="translate(700 548)">${IT.poinsettia.d()}</g><g transform="translate(880 548)">${IT.nutcracker.d()}</g>`,
+ xmasEve:()=>artFrame(-100,300,64,84,XC.redD,'snowflake')+artFrame(-190,268,52,64,'#7a4a24','tree')+`<g transform="translate(-320 300)">${IT.wreath.d()}</g><g transform="translate(-250 548)">${IT.xgift.d(1)}</g><g transform="translate(-200 548)">${IT.xgift.d(0)}</g>`+
+   artFrame(700,290,64,84,'#7a4a24','tree')+artFrame(790,258,52,64,XC.redD,'snowflake')+`<g transform="translate(920 548)">${IT.poinsettia.d()}</g>`+pampas(720,548)
+});
+if(XMAS.levels){
+  COLS.push({name:"Kachori's Christmas Tree",sub:'A bare fir, a crackling fire and the stockings',xmas:true},{name:"Kachori's Christmas Eve",sub:'Cookies for Santa and snow at the window',xmas:true});
+  const ci=COLS.length-2;
+  [['Bring Home the Tree','The star, four baubles and two stockings'],['Deck the Halls','A wreath, candles and more baubles'],['Stockings Hung','Her own stocking and a nutcracker'],['Merry Christmas','Fairy lights, candy canes and every present']]
+    .forEach(([n,sb],i)=>LEVELS.push({id:'xmt'+(i+1),col:ci,name:n,sub:sb,build:()=>sceneHearth(i+1),seed:701+i*7,guided:i<2,tier:TIERS[i],wins:KWIN}));
+  [['Cookies for Santa','Cookies, milk and a gingerbread house'],['Snowy Window','A garland, candles and hot cocoa'],['Silent Night','A nutcracker, presents and a print'],["Santa's Coming",'Fairy lights and the last present']]
+    .forEach(([n,sb],i)=>LEVELS.push({id:'xme'+(i+1),col:ci+1,name:n,sub:sb,build:()=>sceneEve(i+1),seed:809+i*9,guided:i<2,tier:TIERS[i],wins:KWIN}));
+  Object.assign(TALES,{
+   xmt1:["Someone brought a whole tree indoors. Kachori assumed it was for her. She climbed it, and every bauble came down with her.",
+    "The star is up and the baubles are back. Kachori lies under the tree, batting the lowest one very, very gently."],
+   xmt2:["Holly, candles and a wreath arrived. Kachori inspected each one by knocking it off the mantel.",
+    "The halls are decked. Kachori sits by the fire like a tiny furry Christmas card."],
+   xmt3:["Someone hung socks on the fireplace and did not hang one for Kachori. She has taken this up with every stocking on the mantel.",
+    "Her own stocking hangs in the middle, with a K on it. Kachori checks it is empty, then checks again."],
+   xmt4:["Tomorrow is Christmas and the presents are everywhere. Kachori has unwrapped three of them. None were for her.",
+    "Lights twinkling, presents stacked, fire crackling. Merry Christmas from Kachori, who is asleep in a box."],
+   xme1:["The cookies for Santa were left out early. Kachori did a quality check. The gingerbread house lost a wall.",
+    "Cookies on the plate, milk in the glass. Kachori sits guard by the table. Santa had better hurry."],
+   xme2:["It's snowing! Kachori pressed her nose to the window and swept everything off the window seat with her tail.",
+    "The window glows with candles and snow drifts past outside. Kachori watches every single flake."],
+   xme3:["Silent night, except for Kachori, who found the nutcracker and decided it was looking at her.",
+    "All is calm, all is bright. The nutcracker and Kachori have agreed to ignore each other."],
+   xme4:["Santa is on his way and the room looks like a sleigh crashed into it. Kachori has an alibi. It is not a good one.",
+    "Everything's ready. Kachori curls up on the window seat to wait for Santa, and is asleep before the sleigh bells ring."]});
+  LEVELS.forEach(l=>{const t=TALES[l.id];if(t&&!l.intro){l.intro=t[0];l.outro=t[1]}});
+}
+const XSTORY=`It's Kachori's first Christmas. There's a whole tree indoors, covered in shiny things that swing when you bat them, and someone keeps hanging socks on the fireplace. Help her get the house ready before Santa comes.`;
+/* ---------- tappable toys: sleigh bells and the snow globe ---------- */
+const JINGLE=['Jingle jingle!','Kachori is not a fan of the bells.','Kachori bats the bells. Just once.','Ding! Kachori pretends that wasn\'t her.'];
+const GLOBE=['Kachori watches the snow, completely still.','Snow day inside the globe.','Kachori wants to know how the snow got in there.'];
+function jingle(){[0,90,170,260,330].forEach((d,i)=>setTimeout(()=>blip(2093+(i%2)*500,2093+(i%2)*500,.18,'triangle',.05),d))}
+function playToy(el){if(el.dataset.busy)return;el.dataset.busy='1';const t=el.dataset.type;
+  if(t==='bells'){jingle();el.classList.add('ring');setTimeout(()=>{el.classList.remove('ring');delete el.dataset.busy},1200);if(Math.random()<.7)toast(JINGLE[(Math.random()*JINGLE.length)|0])}
+  if(t==='globe'){el.classList.add('ring');blip(700,500,.12,'sine',.04);const fl=el.querySelector('.flakes');
+    if(fl&&!RM){const r=rngOf((Math.random()*1e6)|0);let h='';for(let i=0;i<16;i++){const pts=[0,1,2,3].map(()=>`${(r()*30-15).toFixed(1)} ${(-50+r()*26).toFixed(1)}`);h+=`<circle r="1.3" fill="#fff"><animate attributeName="cx" values="${pts.map(p=>p.split(' ')[0]).join(';')}" dur="2.6s" fill="freeze"/><animate attributeName="cy" values="${pts.map(p=>p.split(' ')[1]).join(';')};${(-24-r()*4).toFixed(1)}" dur="2.6s" fill="freeze"/></circle>`}
+      const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;fl.appendChild(g);setTimeout(()=>g.remove(),2800)}
+    setTimeout(()=>{el.classList.remove('ring');delete el.dataset.busy},2800);toast(GLOBE[(Math.random()*GLOBE.length)|0])}}
+function snowfall(){if(RM||!G)return;const fx=svg.querySelector('#fx');if(!fx)return;const v=G.view;let h='';
+  for(let i=0;i<70;i++){const x=v.x0+Math.random()*v.w,d=(3+Math.random()*3).toFixed(1),b=(Math.random()*2).toFixed(2),dx=(Math.random()*40-20).toFixed(0);
+    h+=`<circle cx="${x.toFixed(0)}" cy="-10" r="${(1.5+Math.random()*2.5).toFixed(1)}" fill="#fff" opacity=".9"><animate attributeName="cy" from="-10" to="${v.h+10}" dur="${d}s" begin="${b}s" fill="freeze"/><animate attributeName="cx" values="${x.toFixed(0)};${(x+ +dx).toFixed(0)};${x.toFixed(0)}" dur="${d}s" begin="${b}s" fill="freeze"/></circle>`}
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;fx.appendChild(g);setTimeout(()=>g.remove(),8500);setTimeout(jingle,300)}
+
+
 /* ================= play logging (GoatCounter) =================
    Set GC_CODE to your GoatCounter site code to switch logging on.
    It only runs on the public GitHub Pages link, never inside Claude. */
@@ -952,20 +1162,44 @@ function chime(n){const f=PENTA[(n-1)%PENTA.length];blip(f,f*1.004,.32,'sine',.1
 const MEOWS=['Mrrp?','Meow!','Prrrr…','Kachori blinks slowly at you.','She wants the K on display.','Mew.'];
 function meow(){blip(900,560,.28,'triangle',.07);setTimeout(()=>blip(620,780,.16,'triangle',.05),180);toast(MEOWS[Math.floor(Math.random()*MEOWS.length)])}
 /* ================= home ================= */
-function renderHome(){const best=load();const order=COLS.map((c,i)=>i);if(DIWALI.look)order.sort((a,b)=>(COLS[b].diwali?1:0)-(COLS[a].diwali?1:0));
-  const strip=$('toranStrip');if(strip){strip.toggleAttribute('hidden',!DIWALI.look);if(DIWALI.look&&!strip.innerHTML)strip.innerHTML=festoon(4)}
-  $('rooms').innerHTML=order.map((ci,idx)=>{const c=COLS[ci],prev=idx?COLS[order[idx-1]]:null;let pre='';
-    if(c.kachori&&!(prev&&prev.kachori))pre=`<section class="story"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">Her own rooms · eight levels</span><h2>Kachori's Paradise</h2><p>${KSTORY}</p></div></section>`;
-    if(c.diwali&&!(prev&&prev.diwali))pre=`<section class="story dstory"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}<g transform="translate(26 0) scale(.7)">${IT.diya.d(0)}</g></svg><div class="tx"><span class="lvl">New for Diwali · two rooms, eight levels</span><h2>Kachori's First Diwali</h2><span class="dlh">शुभ दीपावली</span><p>${DSTORY}</p></div></section>`;
-    return pre+`<section class="col"><div class="colhead"><h2>${c.name}</h2><span>${c.sub}</span></div><div class="rooms">`+LEVELS.map((lv,i)=>lv.col!==ci?'':card(lv,i,best)).join('')+`</div></section>`}).join('');
-  $('rooms').querySelectorAll('.room').forEach(el=>el.onclick=()=>startLevel(+el.dataset.i))}
+/* Rooms are grouped into sections; only one section shows at a time, and each collection is one row. */
+const GROUPS=[
+  {id:'xmas',name:'Christmas',season:XMAS.look,hide:!XMAS.levels},
+  {id:'diwali',name:'Diwali',season:DIWALI.look,hide:!DIWALI.levels},
+  {id:'kachori',name:"Kachori's Paradise"},
+  {id:'classic',name:'Classic Rooms'}];
+COLS.forEach(c=>c.group=c.xmas?'xmas':c.diwali?'diwali':c.kachori?'kachori':'classic');
+const GORDER=GROUPS.filter(g=>!g.hide).sort((a,b)=>(b.season?1:0)-(a.season?1:0)||(a.id==='diwali'||a.id==='xmas')-(b.id==='diwali'||b.id==='xmas'));
+function loadTab(){try{const t=localStorage.getItem('tidy-corners-tab');if(GORDER.some(g=>g.id===t))return t}catch(e){}return GORDER[0].id}
+let TAB=loadTab();
+function storyFor(g,next,label){const btn=next<0?'':`<button class="btn primary go" data-play="${next}">${label}</button>`;
+  if(g==='xmas')return `<section class="story xstory"><div class="snowbg"></div><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">${XMAS.look?'New for Christmas · ':''}two rooms, eight levels</span><h2>Kachori's First Christmas</h2><p>${XSTORY}</p>${btn}</div></section>`;
+  if(g==='diwali')return `<section class="story dstory"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}<g transform="translate(26 0) scale(.7)">${IT.diya.d(0)}</g></svg><div class="tx"><span class="lvl">Two rooms, eight levels</span><h2>Kachori's First Diwali</h2><span class="dlh">शुभ दीपावली</span><p>${DSTORY}</p>${btn}</div></section>`;
+  if(g==='kachori')return `<section class="story"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">Her own rooms · eight levels</span><h2>Kachori's Paradise</h2><p>${KSTORY}</p>${btn}</div></section>`;
+  return `<section class="story"><div class="tx"><span class="lvl">Where it all started · twelve levels</span><h2>Classic Rooms</h2><p>Desks, cosy nooks and a lot of colour. Kachori has tested every shelf in all three.</p>${btn}</div></section>`}
+function renderHome(){const best=load();
+  const strip=$('toranStrip');if(strip){const on=DIWALI.look||XMAS.look;strip.toggleAttribute('hidden',!on);if(on&&!strip.innerHTML)strip.innerHTML=DIWALI.look?festoon(4):pineSwag(4)}
+  const lvIn=g=>LEVELS.map((l,i)=>i).filter(i=>COLS[LEVELS[i].col].group===g);
+  $('tabs').innerHTML=GORDER.map(g=>{const ids=lvIn(g.id),done=ids.filter(i=>best[LEVELS[i].id]).length;
+    return `<button class="tab" role="tab" data-g="${g.id}" aria-selected="${g.id===TAB}">${g.name}${g.season&&!done?'<span class="new">New</span>':`<small>${done}/${ids.length}</small>`}</button>`}).join('');
+  const ids=lvIn(TAB),nx=ids.find(i=>!best[LEVELS[i].id]),done=ids.filter(i=>best[LEVELS[i].id]).length;
+  const next=nx??ids[0],label=nx===undefined?'Play again: '+LEVELS[next].name:(done?'Continue: ':'Start: ')+LEVELS[nx].name;
+  let h=storyFor(TAB,next,label);
+  COLS.forEach((c,ci)=>{if(c.group!==TAB)return;const li=LEVELS.map((l,i)=>i).filter(i=>LEVELS[i].col===ci);
+    const d=li.filter(i=>best[LEVELS[i].id]).length,st=li.reduce((a,i)=>a+(best[LEVELS[i].id]?.stars||0),0);
+    h+=`<section class="col"><div class="colhead"><h2>${c.name}</h2><span class="sub2">${c.sub}</span><span class="prog">${d}/${li.length} done${st?` · ${st}★`:''}</span></div><div class="rooms">`+li.map(i=>card(LEVELS[i],i,best)).join('')+`</div></section>`});
+  $('rooms').innerHTML=h;
+  $('rooms').querySelectorAll('.room').forEach(el=>el.onclick=()=>startLevel(+el.dataset.i));
+  $('rooms').querySelectorAll('[data-play]').forEach(el=>el.onclick=()=>startLevel(+el.dataset.play));
+  $('tabs').querySelectorAll('.tab').forEach(el=>el.onclick=()=>{TAB=el.dataset.g;try{localStorage.setItem('tidy-corners-tab',TAB)}catch(e){}renderHome();
+    const hm=$('home'),tb=$('tabs');if(hm.scrollTop>tb.offsetTop)hm.scrollTop=tb.offsetTop;el.scrollIntoView&&el.scrollIntoView({inline:'nearest',block:'nearest'})})}
 function card(lv,i,best){{const b=best[lv.id];const sc=lv.build();
   const n=sc.slots.filter(s=>!s.bin).length+sc.trash;
   return `<button class="room" data-i="${i}">${staticSVG(lv,!!b)}<div class="meta"><span class="lvl">${lv.tier}</span><span class="nm">${lv.name}</span><span class="sub">${n} things to sort${lv.guided?' · spots light up':''}</span>
   <div class="row"><span class="stars">${[1,2,3].map(k=>starSVG(b&&b.stars>=k)).join('')}</span><span>${b?'Best '+fmt(b.time):'Not played'}</span></div></div></button>`}}
 
 /* ================= game ================= */
-const DEFIDS=['warmWall','nightG','wallShade','beamG','vig','roomClip','warmG','stripeP','checkP','ginghamP','ginghamR'];
+const DEFIDS=['warmWall','nightG','snowSky','plaidP','wallShade','beamG','vig','roomClip','warmG','stripeP','checkP','ginghamP','ginghamR'];
 const gid=h=>{for(const n of DEFIDS)h=h.split(`id="${n}"`).join(`id="g${n}"`).split(`url(#${n})`).join(`url(#g${n})`);return h};
 function viewFor(){const st=document.querySelector('.stage'),r=st?st.getBoundingClientRect():{width:0,height:0};
   if(!r.width||!r.height)return {x0:0,w:600,h:640};const ar=r.width/r.height;let w=600,h=640;
@@ -995,7 +1229,8 @@ function startLevel(i){
   $('iCat').innerHTML=kachori(0,0,1);$('iTier').textContent=lv.tier+' · '+COLS[lv.col].name;$('iTitle').textContent=lv.name;$('iText').textContent=lv.intro||'';
   $('intro').hidden=!lv.intro;if(!lv.intro)startHint();
 }
-function startHint(){if(G&&/^dw/.test(G.lv.id)){toast('Tip: tap the firecrackers. Kachori will not approve.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}toast(G&&G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.')}
+function startHint(){if(G&&/^xm/.test(G.lv.id)){toast(G.lv.id.startsWith('xmt')?'Tip: tap the sleigh bells.':'Tip: shake the snow globe on the shelf.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}
+  if(G&&/^dw/.test(G.lv.id)){toast('Tip: tap the firecrackers. Kachori will not approve.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}toast(G&&G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.')}
 function updateMeter(){$('fill').style.width=(G.done/G.total*100)+'%';$('count').textContent=`${G.done} / ${G.total} tidy`}
 function startClock(){if(G.running)return;G.running=true;const t0=Date.now()-G.t*1000;timer=setInterval(()=>{G.t=Math.floor((Date.now()-t0)/1000);$('clock').textContent=fmt(G.t)},500)}
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -1009,7 +1244,7 @@ const ghostEl=si=>svg.querySelector(`.ghost[data-s="${si}"]`);
 function showGhosts(pred){G.sc.slots.forEach((s,si)=>ghostEl(si).classList.toggle('show',pred(s)))}
 
 svg.addEventListener('pointerdown',e=>{
-  if(!G)return;if(e.target.closest('.kat')){meow();return}{const ck=e.target.closest('.cracker');if(ck){ignite(ck);return}}if(G.won)return;const el=e.target.closest('.item');if(!el)return;
+  if(!G)return;if(e.target.closest('.kat')){meow();return}{const ck=e.target.closest('.cracker');if(ck){ignite(ck);return}const ty=e.target.closest('.xtoy');if(ty){playToy(ty);return}}if(G.won)return;const el=e.target.closest('.item');if(!el)return;
   const it=G.items[+el.dataset.id];if(it.placed)return;
   e.preventDefault();svg.setPointerCapture(e.pointerId);startClock();
   const p=pt(e);G.drag={it,off:{x:p.x-it.pose.x,y:p.y-it.pose.y},pid:e.pointerId};
@@ -1053,7 +1288,8 @@ function sparkle(x,y){const fx=svg.querySelector('#fx');if(RM)return;let h='';
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;fx.appendChild(g);setTimeout(()=>g.remove(),600)}
 function win(){
   G.won=true;clearInterval(timer);G.hintOn=false;showGhosts(()=>false);
-  if(DIWALI.look)setTimeout(fireworks,900);
+  if(/^dw/.test(G.lv.id)||(DIWALI.look&&!/^xm/.test(G.lv.id)))setTimeout(fireworks,900);
+  else if(/^xm/.test(G.lv.id)||XMAS.look)setTimeout(snowfall,700);
   setTimeout(()=>{svg.classList.add('lit');blip(523,784,.25,'sine',.1);setTimeout(()=>blip(784,1046,.3,'sine',.08),180)},250);
   const pen=G.miss+G.hints,stars=pen<=1?3:pen<=4?2:1;levelsDone++;
   track('finish/'+G.lv.id,`Finished: ${G.lv.name}`);track('finish-time/'+bucket(G.t),'Room time: '+bucket(G.t));
@@ -1069,7 +1305,7 @@ $('hint').onclick=()=>{if(!G||G.won)return;G.hints++;G.hintOn=true;startClock();
   clearTimeout(G.hintT);G.hintT=setTimeout(()=>{G.hintOn=false;if(!G.drag)showGhosts(()=>false)},3200)};
 $('reset').onclick=()=>G&&startLevel(G.i);
 $('sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',soundOn)};
-function goHome(){clearInterval(timer);G=null;$('game').hidden=true;$('home').hidden=false;renderHome()}
+function goHome(){if(G){TAB=COLS[G.lv.col].group;try{localStorage.setItem('tidy-corners-tab',TAB)}catch(e){}}clearInterval(timer);G=null;$('game').hidden=true;$('home').hidden=false;renderHome()}
 $('iGo').onclick=()=>{$('intro').hidden=true;startHint()};
 $('back').onclick=goHome;$('wRooms').onclick=goHome;
 $('wAgain').onclick=()=>startLevel(G.i);$('wNext').onclick=()=>startLevel(G.i+1);
