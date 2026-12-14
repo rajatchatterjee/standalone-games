@@ -10,18 +10,12 @@ Play online: https://rajatchatterjee.github.io/standalone-games/tidy-corners.htm
 
 Open the link on a phone or tablet and add it to the home screen (Safari: Share, then Add to Home Screen; Chrome: the Install button in the game or the ⋮ menu). It opens full screen with Kachori's icon and works offline.
 
-## Seasonal switches (Christmas and Diwali)
+## Seasons
 
-At the top of the script in `tidy-corners.html`:
+The game switches its festive look on by date, using the `SEASONS` calendar at the top of
+the script: the season in progress gets the first tab and its decorations, and every other
+season's rooms stay playable under **Festivals**. Add `?season=diwali` (or any season id, or
+`none`) to the URL to preview one.
 
-```js
-const DIWALI={look:false,levels:true};
-const XMAS={look:true,levels:true};
-```
-
-- `XMAS.look`: snowy red-and-green colours, pine garlands, snowfall on finishing a room, Kachori's Santa hat and holly collar
-- `XMAS.levels`: the two Christmas rooms (8 levels) with tappable sleigh bells and a snow globe
-- `DIWALI.look`: festive colours, marigold garlands, fireworks on finishing a room, Kachori's marigold collar
-- `DIWALI.levels`: the two Diwali rooms (8 levels) with tappable firecrackers
-
-Turn on only one season's `look` at a time; the season that is switched on gets the first tab. Set a season's `levels` to `false` to hide its rooms. Commit `4e53954` is the last version without any Diwali code.
+New seasons are added ahead of time by a scheduled task that follows
+[`tools/SEASONS.md`](tools/SEASONS.md).

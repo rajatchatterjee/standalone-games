@@ -15,6 +15,7 @@
 <meta name="description" content="A cosy room-tidying game with thirty-six levels, starring Kachori the cat.">
 <style>html{box-sizing:border-box;color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Tidy Corners</title>
+<meta name="claude:search" content="A cosy drag-and-drop room tidying puzzle game starring a fluffy white cat. Players drag scattered things back onto shelves, mantels and tables, and put rubbish in the bin, across illustrated levels including seasonal festival rooms. Similar to decluttering and organising games.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -269,11 +270,22 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
    DIWALI.look   : festive colours, marigold garlands, fireworks, Kachori's marigold collar
    DIWALI.levels : the two Diwali rooms (8 levels)
    Set both to false to go back to the normal game. */
-const DIWALI={look:false,levels:true};
-/* XMAS.look   : snowy colours, pine garlands, snowfall, Kachori's Santa hat
-   XMAS.levels : the two Christmas rooms (8 levels)
-   Only switch on one season's look at a time. */
-const XMAS={look:true,levels:true};
+/* ===== Seasons calendar =====
+   The game picks the season from today's date. Inside its window a season gets its
+   festive look and the first tab; outside it, its rooms stay playable under "Festivals".
+   Fixed windows use from/to (MM-DD, may wrap past New Year). Festivals that move each
+   year use dates:{year:[from,to]}; a season with no dates for this year stays off.
+   Test any season with ?season=<id> in the URL, or ?season=none.
+   See tools/SEASONS.md for how to add a new season. */
+const SEASONS=[
+  {id:'xmas',name:'Christmas',from:'12-01',to:'01-06'},
+  {id:'diwali',name:'Diwali',dates:{2026:['10-25','11-15'],2027:['10-15','11-05']}}];
+function activeSeason(){try{const q=new URLSearchParams(location.search).get('season');if(q)return q==='none'?'':q}catch(e){}
+  const d=new Date(),y=d.getFullYear(),md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  for(const s of SEASONS){const w=s.dates?s.dates[y]:[s.from,s.to];if(!w)continue;const [a,b]=w;if(a<=b?(md>=a&&md<=b):(md>=a||md<=b))return s.id}return ''}
+const ACTIVE=activeSeason();
+const DIWALI={look:ACTIVE==='diwali',levels:true};
+const XMAS={look:ACTIVE==='xmas',levels:true};
 if(DIWALI.look)document.documentElement.classList.add('diwali');
 if(XMAS.look)document.documentElement.classList.add('xmas');
 /* ================= palette & primitives ================= */
@@ -1163,29 +1175,28 @@ const MEOWS=['Mrrp?','Meow!','Prrrr…','Kachori blinks slowly at you.','She wan
 function meow(){blip(900,560,.28,'triangle',.07);setTimeout(()=>blip(620,780,.16,'triangle',.05),180);toast(MEOWS[Math.floor(Math.random()*MEOWS.length)])}
 /* ================= home ================= */
 /* Rooms are grouped into sections; only one section shows at a time, and each collection is one row. */
-const GROUPS=[
-  {id:'xmas',name:'Christmas',season:XMAS.look,hide:!XMAS.levels},
-  {id:'diwali',name:'Diwali',season:DIWALI.look,hide:!DIWALI.levels},
-  {id:'kachori',name:"Kachori's Paradise"},
-  {id:'classic',name:'Classic Rooms'}];
-COLS.forEach(c=>c.group=c.xmas?'xmas':c.diwali?'diwali':c.kachori?'kachori':'classic');
-const GORDER=GROUPS.filter(g=>!g.hide).sort((a,b)=>(b.season?1:0)-(a.season?1:0)||(a.id==='diwali'||a.id==='xmas')-(b.id==='diwali'||b.id==='xmas'));
+/* Sections (tabs): the season in progress, Kachori's Paradise, Classic Rooms, then every other season under Festivals. */
+COLS.forEach(c=>{c.sid=c.xmas?'xmas':c.diwali?'diwali':(c.season||'');c.group=c.sid?(c.sid===ACTIVE?c.sid:'festivals'):c.kachori?'kachori':'classic'});
+const GORDER=[...(COLS.some(c=>c.group===ACTIVE&&ACTIVE)?[{id:ACTIVE,name:(SEASONS.find(x=>x.id===ACTIVE)||{}).name||ACTIVE,season:true}]:[]),
+  {id:'kachori',name:"Kachori's Paradise"},{id:'classic',name:'Classic Rooms'},...(COLS.some(c=>c.group==='festivals')?[{id:'festivals',name:'Festivals'}]:[])];
 function loadTab(){try{const t=localStorage.getItem('tidy-corners-tab');if(GORDER.some(g=>g.id===t))return t}catch(e){}return GORDER[0].id}
 let TAB=loadTab();
-function storyFor(g,next,label){const btn=next<0?'':`<button class="btn primary go" data-play="${next}">${label}</button>`;
-  if(g==='xmas')return `<section class="story xstory"><div class="snowbg"></div><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">${XMAS.look?'New for Christmas · ':''}two rooms, eight levels</span><h2>Kachori's First Christmas</h2><p>${XSTORY}</p>${btn}</div></section>`;
-  if(g==='diwali')return `<section class="story dstory"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}<g transform="translate(26 0) scale(.7)">${IT.diya.d(0)}</g></svg><div class="tx"><span class="lvl">Two rooms, eight levels</span><h2>Kachori's First Diwali</h2><span class="dlh">शुभ दीपावली</span><p>${DSTORY}</p>${btn}</div></section>`;
-  if(g==='kachori')return `<section class="story"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">Her own rooms · eight levels</span><h2>Kachori's Paradise</h2><p>${KSTORY}</p>${btn}</div></section>`;
-  return `<section class="story"><div class="tx"><span class="lvl">Where it all started · twelve levels</span><h2>Classic Rooms</h2><p>Desks, cosy nooks and a lot of colour. Kachori has tested every shelf in all three.</p>${btn}</div></section>`}
+/* One story banner per section. A new season adds STORIES.<id>=btn=>`...` in its own block. */
+const STORIES={
+  xmas:btn=>`<section class="story xstory"><div class="snowbg"></div><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">${XMAS.look?'New for Christmas · ':''}two rooms, eight levels</span><h2>Kachori's First Christmas</h2><p>${XSTORY}</p>${btn}</div></section>`,
+  diwali:btn=>`<section class="story dstory"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}<g transform="translate(26 0) scale(.7)">${IT.diya.d(0)}</g></svg><div class="tx"><span class="lvl">Two rooms, eight levels</span><h2>Kachori's First Diwali</h2><span class="dlh">शुभ दीपावली</span><p>${DSTORY}</p>${btn}</div></section>`,
+  kachori:btn=>`<section class="story"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">Her own rooms · eight levels</span><h2>Kachori's Paradise</h2><p>${KSTORY}</p>${btn}</div></section>`,
+  classic:btn=>`<section class="story"><div class="tx"><span class="lvl">Where it all started · twelve levels</span><h2>Classic Rooms</h2><p>Desks, cosy nooks and a lot of colour. Kachori has tested every shelf in all three.</p>${btn}</div></section>`};
+function playBtn(ids,best){if(!ids.length)return '';const nx=ids.find(i=>!best[LEVELS[i].id]),done=ids.filter(i=>best[LEVELS[i].id]).length,next=nx??ids[0];
+  const label=nx===undefined?'Play again: '+LEVELS[next].name:(done?'Continue: ':'Start: ')+LEVELS[nx].name;return `<button class="btn primary go" data-play="${next}">${label}</button>`}
 function renderHome(){const best=load();
   const strip=$('toranStrip');if(strip){const on=DIWALI.look||XMAS.look;strip.toggleAttribute('hidden',!on);if(on&&!strip.innerHTML)strip.innerHTML=DIWALI.look?festoon(4):pineSwag(4)}
   const lvIn=g=>LEVELS.map((l,i)=>i).filter(i=>COLS[LEVELS[i].col].group===g);
   $('tabs').innerHTML=GORDER.map(g=>{const ids=lvIn(g.id),done=ids.filter(i=>best[LEVELS[i].id]).length;
     return `<button class="tab" role="tab" data-g="${g.id}" aria-selected="${g.id===TAB}">${g.name}${g.season&&!done?'<span class="new">New</span>':`<small>${done}/${ids.length}</small>`}</button>`}).join('');
-  const ids=lvIn(TAB),nx=ids.find(i=>!best[LEVELS[i].id]),done=ids.filter(i=>best[LEVELS[i].id]).length;
-  const next=nx??ids[0],label=nx===undefined?'Play again: '+LEVELS[next].name:(done?'Continue: ':'Start: ')+LEVELS[nx].name;
-  let h=storyFor(TAB,next,label);
-  COLS.forEach((c,ci)=>{if(c.group!==TAB)return;const li=LEVELS.map((l,i)=>i).filter(i=>LEVELS[i].col===ci);
+  let h=TAB==='festivals'?'':(STORIES[TAB]||(()=>''))(playBtn(lvIn(TAB),best)),lastSid=null;
+  COLS.forEach((c,ci)=>{if(c.group!==TAB)return;
+    if(TAB==='festivals'&&c.sid!==lastSid){lastSid=c.sid;const sIds=LEVELS.map((l,i)=>i).filter(i=>COLS[LEVELS[i].col].sid===c.sid);h+=(STORIES[c.sid]||(()=>''))(playBtn(sIds,best))}const li=LEVELS.map((l,i)=>i).filter(i=>LEVELS[i].col===ci);
     const d=li.filter(i=>best[LEVELS[i].id]).length,st=li.reduce((a,i)=>a+(best[LEVELS[i].id]?.stars||0),0);
     h+=`<section class="col"><div class="colhead"><h2>${c.name}</h2><span class="sub2">${c.sub}</span><span class="prog">${d}/${li.length} done${st?` · ${st}★`:''}</span></div><div class="rooms">`+li.map(i=>card(LEVELS[i],i,best)).join('')+`</div></section>`});
   $('rooms').innerHTML=h;
