@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tidy Corners">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="A cosy room-tidying game with forty-four levels, starring Kachori the cat.">
+<meta name="description" content="A cosy room-tidying game with fifty-two levels, starring Kachori the cat.">
 <style>html{box-sizing:border-box;color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Tidy Corners</title>
 <meta name="claude:search" content="A cosy drag-and-drop room tidying puzzle game starring a fluffy white cat. Players drag scattered things back onto shelves, mantels and tables, and put rubbish in the bin, across illustrated levels including seasonal festival rooms. Similar to decluttering and organising games.">
@@ -181,6 +181,16 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sparkbg{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 15% 25%,#f5d77a 50%,transparent 51%),radial-gradient(1.5px 1.5px at 60% 15%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 80% 55%,#ec6f9a 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 75%,#2bb3a3 50%,transparent 51%),radial-gradient(2.5px 2.5px at 90% 20%,#f5d77a 50%,transparent 51%);background-size:160px 160px;animation:twinkle 2.4s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.35}to{opacity:.8}}
 .nystory>*:not(.sparkbg){position:relative}
+/* ---------- Makar Sankranti look (html.sankranti) ---------- */
+:root.sankranti{--bg:#edf5f9;--panel:#fbfdfe;--line:#d3e3ec;--accent:#b4530a;--accent-soft:#fde7cf;--stage:#e0edf3;--muted:#51636d}
+@media (prefers-color-scheme: dark){:root.sankranti:not([data-theme="light"]){--bg:#0e1a22;--panel:#16242e;--line:#2a3d4a;--accent:#f8a54a;--accent-soft:#3a2612;--stage:#0a1218;--muted:#9fb3bf;color-scheme:dark}}
+:root.sankranti[data-theme="dark"]{--bg:#0e1a22;--panel:#16242e;--line:#2a3d4a;--accent:#f8a54a;--accent-soft:#3a2612;--stage:#0a1218;--muted:#9fb3bf;color-scheme:dark}
+.mkstory{background:linear-gradient(135deg,#0b5f91,#2b93cc 55%,#e88a12);color:#f4faff;border:none}
+.mkstory p{color:#e3f1f9}.mkstory .lvl{color:#fde68a}.mkstory h2{color:#fff}.mkstory .btn.primary{background:#fff;border-color:#fff;color:#0b5f91}
+.xtoy .fly{transform-box:fill-box;transform-origin:50% 100%}
+.xtoy.soar .fly{animation:kitesoar 2.6s ease-in-out}
+@keyframes kitesoar{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-18px,-110px) rotate(-14deg)}50%{transform:translate(16px,-150px) rotate(12deg)}75%{transform:translate(-8px,-110px) rotate(-6deg)}100%{transform:translate(0,0) rotate(0)}}
+@media (prefers-reduced-motion: reduce){.xtoy.soar .fly{animation:none}}
 /* ---------- tidy room picker: one section at a time ---------- */
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0;background:var(--bg)}
 .tabs::-webkit-scrollbar{display:none}
@@ -290,7 +300,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 const SEASONS=[
   {id:'xmas',name:'Christmas',from:'12-01',to:'12-27'},
   {id:'newyear',name:'New Year',from:'12-28',to:'01-06'},
-  {id:'diwali',name:'Diwali',dates:{2026:['10-25','11-15'],2027:['10-15','11-05']}}];
+  {id:'sankranti',name:'Makar Sankranti',from:'01-07',to:'01-20'},
+  {id:'diwali',name:'Diwali',dates:{2026:['10-29','11-13'],2027:['10-19','11-02']}}];
 function activeSeason(){try{const q=new URLSearchParams(location.search).get('season');if(q)return q==='none'?'':q}catch(e){}
   const d=new Date(),y=d.getFullYear(),md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   for(const s of SEASONS){const w=s.dates?s.dates[y]:[s.from,s.to];if(!w)continue;const [a,b]=w;if(a<=b?(md>=a&&md<=b):(md>=a||md<=b))return s.id}return ''}
@@ -298,9 +309,11 @@ const ACTIVE=activeSeason();
 const DIWALI={look:ACTIVE==='diwali',levels:true};
 const XMAS={look:ACTIVE==='xmas',levels:true};
 const NEWYEAR={look:ACTIVE==='newyear',levels:true};
+const SANKRANTI={look:ACTIVE==='sankranti',levels:true};
 if(DIWALI.look)document.documentElement.classList.add('diwali');
 if(XMAS.look)document.documentElement.classList.add('xmas');
 if(NEWYEAR.look)document.documentElement.classList.add('newyear');
+if(SANKRANTI.look)document.documentElement.classList.add('sankranti');
 /* ================= palette & primitives ================= */
 const C={teal:'#4f7c86',clay:'#c7774f',mustard:'#dfae4b',navy:'#3e5168',sage:'#7f9c86',blush:'#e3a99a',
   leaf:'#4f7f45',leafL:'#7fad62',pot:'#efe9df',terra:'#c46d4a',wood:'#c8a27a',woodD:'#9c7550',paper:'#f4f1ea',ink:'#3a3f44'};
@@ -331,6 +344,7 @@ function room(o){
   if(DIWALI.look&&!o.noFestoon)s+=festoon(o.ceiling?30:6);
   else if(XMAS.look&&!o.noFestoon)s+=pineSwag(o.ceiling?30:6);
   else if(NEWYEAR.look&&!o.noFestoon)s+=tinselSwag(o.ceiling?30:6);
+  else if(SANKRANTI.look&&!o.noFestoon)s+=kiteBunting(o.ceiling?30:6);
   return s}
 function curtainWindow(x,w){
   let s=R(x,24,w,500,'#fff3d2')+`<ellipse cx="${x+60}" cy="380" rx="90" ry="150" fill="#fffbe9" opacity=".8"/>`;
@@ -469,9 +483,9 @@ function makeItems(lv,sc,view={x0:0,w:600}){const rng=rngOf(lv.seed),items=[];
   for(let t=0;t<sc.trash;t++)items.push({kind:'trash',v:(sc.trashV||0)+t});
   items.forEach(it=>{const k=it.kind;let p={x:60+rng()*480,y:578+rng()*52,r:(rng()-.5)*80,s:1};
     if(['chair','floorplant','beanbag','pouf','sidetable','redtable'].includes(k))p.r=(rng()-.5)*36;
-    if(['shagrug','juterug','checkrug','dhurrie','rangoli','xrug','xgarland'].includes(k)){p.r=(rng()-.5)*14;p.x=170+rng()*260;p.y=626}
+    if(['shagrug','juterug','checkrug','dhurrie','rangoli','xrug','xgarland','chatai','kolam','mkgarland'].includes(k)){p.r=(rng()-.5)*14;p.x=170+rng()*260;p.y=626}
     if(k==='rug'){p.r=(rng()-.5)*16;p.x=160+rng()*280;p.y=624}
-    if(k==='tree'||k==='arclamp'){const left=rng()<.5;p.r=left?-76:76;p.x=left?300+rng()*150:150+rng()*150;p.y=605+rng()*20}
+    if(k==='tree'||k==='arclamp'||k==='sugarcane'){const left=rng()<.5;p.r=left?-76:76;p.x=left?300+rng()*150:150+rng()*150;p.y=605+rng()*20}
     if(k==='floorlamp'){const left=rng()<.5;p.r=left?-80:80;p.x=left?270+rng()*170:140+rng()*170;p.y=605+rng()*20}
     const d=IT[k];if(sc.spill&&d.h<=56&&k!=='trash'&&!BIGZ.has(k)&&rng()<.42){const tot=sc.spill.reduce((a,q)=>a+q[1]-q[0],0);let pick=rng()*tot,sp=sc.spill[0];for(const q of sc.spill){if(pick<q[1]-q[0]){sp=q;break}pick-=q[1]-q[0]}p={x:sp[0]+20+rng()*(sp[1]-sp[0]-40),y:sp[2],r:(rng()<.5?-1:1)*(55+rng()*35),s:1};it.surf=sp[2]}
     else{const m=Math.max(40,IT[k].w/2+16);p.x=view.x0+m+rng()*Math.max(0,view.w-2*m)}
@@ -1307,6 +1321,181 @@ function nyToy(el){const t=el.dataset.type;
 {const _p=playToy;playToy=function(el){if(el.dataset.type==='popper'||el.dataset.type==='alarm'){if(el.dataset.busy)return;el.dataset.busy='1';return nyToy(el)}return _p(el)}}
 
 
+/* ================================================================
+   MAKAR SANKRANTI SEASON — kites on the terrace and a Sankranti kitchen.
+   Switched on by the SEASONS calendar (id 'sankranti').
+   ================================================================ */
+const MK={sky:'#38a3d9',skyD:'#0e6fa8',saffron:'#f59e0b',orange:'#ea580c',pink:'#ec4899',magenta:'#c026d3',green:'#16a34a',yellow:'#facc15',red:'#dc2626',
+  wood:'#b07a4a',woodD:'#7a4a24',brass:'#d4a017',brassL:'#f4cf5a',brassD:'#a87c12',clay:'#b45309',clayD:'#7c2d12',sesame:'#efe2bf',gur:'#8a4b1c',cane:'#5b2a4a',caneG:'#6b8e23',leaf:'#3f7d3a',leafL:'#6aa84f'};
+const MKCOL=[[MK.saffron,MK.pink],[MK.green,MK.yellow],[MK.sky,'#fff'],[MK.magenta,MK.orange],[MK.red,'#fff7ed']];
+function miniKite(x,y,s,a,b){return `<path d="M${x} ${y-s*1.4} L${x+s} ${y-s*.4} L${x} ${y+s*.9} L${x-s} ${y-s*.4}Z" fill="${a}"/><path d="M${x} ${y-s*1.4} L${x+s} ${y-s*.4} L${x} ${y+s*.9}Z" fill="${b}"/><path d="M${x} ${y+s*.9} l${-s*.35} ${s*.55} h${s*.7}Z" fill="${a}"/>`}
+function kiteBunting(y0){let s='';const span=120,sag=16;
+  for(let x=WX0;x<WX0+WW;x+=span){s+=`<path d="M${x} ${y0} Q${x+span/2} ${y0+sag*2} ${x+span} ${y0}" stroke="#7a4a24" stroke-width="1.6" fill="none"/>`;
+    for(let k=1;k<6;k++){const t=k/6,bx=x+span*t,by=y0+(1-(2*t-1)**2)*sag+10,c=MKCOL[(k+((x-WX0)/span|0))%5];s+=miniKite(+bx.toFixed(1),+by.toFixed(1),7,c[0],c[1])}
+    s+=`<circle cx="${x}" cy="${y0+3}" r="3.4" fill="${MK.saffron}"/>`}
+  return s}
+/* Kachori's little kite, flying from her collar */
+{const _k=kachori;kachori=function(x,y,sc,peek){const h=_k(x,y,sc,peek);if(!SANKRANTI.look)return h;
+  const kite=`<path d="M-5 -34 Q-26 -52 -28 -82" stroke="#9a8a80" stroke-width=".9" fill="none"/>`+`<g transform="rotate(-14 -30 -92)">${miniKite(-30,-92,9,MK.saffron,MK.pink)}</g>`;
+  const i=h.lastIndexOf('</g>');return h.slice(0,i)+kite+h.slice(i)}}
+
+/* ---------- Sankranti items ---------- */
+Object.assign(IT,{
+ kite:{w:56,h:80,d:v=>{const [a,b]=MKCOL[v%5],k=v%5;let s=R(-3,-82,6,6,MK.woodD,'rx="1.5"');
+   const D='M0 -76 L27 -48 L0 -14 L-27 -48Z';
+   if(k===1)s+=`<path d="M-27 -48 L0 -76 L27 -48Z" fill="${a}"/><path d="M-27 -48 L0 -14 L27 -48Z" fill="${b}"/>`;
+   else if(k===2)s+=`<path d="${D}" fill="${a}"/><circle cx="0" cy="-48" r="8" fill="${b}"/>`;
+   else if(k===4)s+=`<path d="${D}" fill="${b}"/><path d="M0 -66 L16 -48 L0 -26 L-16 -48Z" fill="${a}"/>`;
+   else s+=`<path d="M0 -76 L-27 -48 L0 -14Z" fill="${a}"/><path d="M0 -76 L27 -48 L0 -14Z" fill="${b}"/>`+(k===3?`<path d="M-13 -62 L13 -34" stroke="#fff" stroke-width="3" opacity=".8"/>`:'');
+   return s+`<path d="M-27 -48 Q0 -66 27 -48" stroke="rgba(60,40,20,.4)" stroke-width="1.4" fill="none"/><path d="M0 -76 V-14" stroke="rgba(60,40,20,.4)" stroke-width="1.2"/><path d="M0 -15 L-8 -1 H8Z" fill="${a}"/>`}},
+ charkhi:{w:76,h:40,d:v=>{const th=['#e11d48',MK.green,'#eab308'][v%3];let s=R(-36,-23,13,6,MK.woodD,'rx="3"')+R(23,-23,13,6,MK.woodD,'rx="3"')+R(-21,-31,42,24,th,'rx="3"');
+   for(let y=-28;y<-8;y+=3.4)s+=`<line x1="-20" y1="${y.toFixed(1)}" x2="20" y2="${(y+1.4).toFixed(1)}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`;
+   return s+`<ellipse cx="-22" cy="-19" rx="5" ry="19" fill="${MK.wood}" stroke="${MK.woodD}" stroke-width="1.4"/><ellipse cx="22" cy="-19" rx="5" ry="19" fill="${MK.wood}" stroke="${MK.woodD}" stroke-width="1.4"/><path d="M6 -31 q6 -10 16 -8" stroke="${th}" stroke-width="1.2" fill="none"/>`}},
+ tilgul:{w:58,h:40,d:()=>{let s='';const r=rngOf(51);[[-14,-19],[0,-20],[14,-19],[-7,-28],[7,-28],[0,-36]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="7.2" fill="#e3bf7f"/><circle cx="${x-2}" cy="${y-2}" r="2.4" fill="#f3dcab"/>`;
+     for(let i=0;i<5;i++)s+=`<ellipse cx="${(x+r()*10-5).toFixed(1)}" cy="${(y+r()*10-5).toFixed(1)}" rx="1" ry=".6" fill="#fffaf0"/>`});
+   return s+`<path d="M-26 -15 Q-22 0 0 0 Q22 0 26 -15Z" fill="${MK.brass}"/><ellipse cx="0" cy="-15" rx="26" ry="4.4" fill="${MK.brassL}"/><path d="M-18 -8 Q0 -3 18 -8" stroke="${MK.brassD}" stroke-width="1.4" fill="none"/>`}},
+ chikki:{w:56,h:28,d:()=>{let s=`<ellipse cx="0" cy="-3" rx="27" ry="4.4" fill="#e5e7eb"/>`;[[-21,-11,42],[-18,-19,38],[-14,-27,32]].forEach(([x,y,w],i)=>{s+=R(x,y,w,8,i%2?'#c27a2c':'#b8691f','rx="2"');
+     for(let j=0;j<w/7-1;j++)s+=`<ellipse cx="${x+5+j*7}" cy="${y+4}" rx="2.2" ry="1.5" fill="#f1d3a0"/>`});return s}},
+ jalebi:{w:60,h:26,d:()=>{let s=`<ellipse cx="0" cy="-4" rx="28" ry="5.6" fill="#d1d5db"/><ellipse cx="0" cy="-6" rx="28" ry="5.6" fill="#fff"/>`;
+   [[-13,-11],[2,-11],[15,-10],[-5,-18],[9,-18]].forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="8" ry="4.6" fill="none" stroke="#f97316" stroke-width="3"/><ellipse cx="${x+1}" cy="${y}" rx="3.4" ry="1.8" fill="none" stroke="#fb923c" stroke-width="2.4"/>`);return s}},
+ cap:{w:50,h:28,d:()=>`<path d="M10 -5 Q30 -6 30 -1 Q20 3 8 -1Z" fill="${MK.orange}"/><path d="M-17 -4 Q-17 -27 0 -27 Q17 -27 17 -4Z" fill="${MK.saffron}"/><path d="M-6 -26 Q-8 -14 -7 -4 M6 -26 Q8 -14 7 -4" stroke="rgba(0,0,0,.15)" stroke-width="1.2" fill="none"/>`+R(-17,-7,34,4,MK.orange)+`<circle cx="0" cy="-27" r="2.4" fill="${MK.orange}"/>`},
+ tukkal:{w:30,h:66,d:v=>{const c=v%2?'#fde7f0':'#fff4e0',b=v%2?MK.pink:MK.red;return `<circle class="glow" cx="0" cy="-28" r="22" fill="#ffd27a" fill-opacity=".7"/><line x1="0" y1="-66" x2="0" y2="-46" stroke="#6b7280" stroke-width="1"/>`+
+   R(-10,-46,20,34,c,'rx="7"')+[-36,-28,-20].map(y=>`<path d="M-10 ${y} Q0 ${y+3} 10 ${y}" stroke="rgba(180,120,60,.3)" stroke-width="1" fill="none"/>`).join('')+`<ellipse cx="0" cy="-27" rx="5" ry="8" fill="#ffe7a0" opacity=".8"/>`+R(-11,-48,22,4,b,'rx="2"')+R(-11,-14,22,4,b,'rx="2"')+`<path d="M0 -10 V-1" stroke="${b}" stroke-width="2"/>`}},
+ radio:{w:66,h:46,d:()=>{let s=`<path d="M-18 -36 Q0 -48 18 -36" stroke="#374151" stroke-width="3" fill="none"/><line x1="20" y1="-34" x2="32" y2="-60" stroke="#9ca3af" stroke-width="1.6"/>`+R(-30,-36,60,36,'#2f7a6b','rx="5"')+`<circle cx="-12" cy="-18" r="11" fill="#1f2937"/>`;
+   for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(i*i+j*j<6)s+=`<circle cx="${-12+i*4}" cy="${-18+j*4}" r="1" fill="#6b7280"/>`;
+   return s+R(6,-29,18,9,'#fde68a','rx="1.5"')+`<line x1="10" y1="-25" x2="10" y2="-22" stroke="${MK.red}" stroke-width="1.4"/><circle cx="10" cy="-10" r="3.4" fill="#e5e7eb"/><circle cx="21" cy="-10" r="3.4" fill="#e5e7eb"/>`}},
+ sugarcane:{w:46,h:180,d:()=>{let s=L(-14,-160,5,24,-30,MK.leaf)+L(6,-172,5,24,25,MK.leafL)+L(14,-160,4.4,20,55,MK.leaf)+L(-6,-170,4,20,-5,MK.leafL);
+   s+=R(-12,-152,9,152,MK.cane,'rx="4"')+R(3,-162,9,162,MK.caneG,'rx="4"');for(let y=-140;y<0;y+=22)s+=`<line x1="-12" y1="${y}" x2="-3" y2="${y}" stroke="#3b1a30" stroke-width="2"/><line x1="3" y1="${y-9}" x2="12" y2="${y-9}" stroke="#4d6b16" stroke-width="2"/>`;
+   return s+R(-10,-150,2.4,148,'rgba(255,255,255,.18)')+R(5,-160,2.4,158,'rgba(255,255,255,.2)')}},
+ matka:{w:52,h:58,d:()=>`<path d="M-12 -50 Q-25 -44 -25 -27 Q-24 -3 0 -1 Q24 -3 25 -27 Q25 -44 12 -50Z" fill="${MK.clay}"/>`+R(-11,-57,22,8,MK.clayD,'rx="3"')+`<path d="M-22 -30 Q0 -24 22 -30 M-21 -22 Q0 -16 21 -22" stroke="#fde7c7" stroke-width="2" fill="none"/><path d="M-14 -44 q-6 10 -4 22" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none"/>`},
+ chatai:{w:280,h:50,d:()=>{let s=`<path d="M-140 0 H140 L120 -46 H-120Z" fill="#dcc08a"/>`;for(let y=-41;y<0;y+=5){const k=(46+y)/46;s+=`<line x1="${(-140+20*(1-k)).toFixed(1)}" y1="${y}" x2="${(140-20*(1-k)).toFixed(1)}" y2="${y}" stroke="rgba(130,95,40,.22)" stroke-width="1.4"/>`}
+   [[-6,MK.green],[-40,MK.green],[-23,MK.red]].forEach(([y,c])=>{const k=(46+y)/46;s+=`<line x1="${(-140+20*(1-k)).toFixed(1)}" y1="${y}" x2="${(140-20*(1-k)).toFixed(1)}" y2="${y}" stroke="${c}" stroke-width="3"/>`});
+   for(let x=-136;x<=136;x+=9)s+=`<line x1="${x}" y1="0" x2="${x}" y2="4" stroke="#c9a76a" stroke-width="1.6"/>`;return s}},
+ kolam:{w:240,h:64,d:()=>{let s=`<ellipse cx="0" cy="-30" rx="116" ry="29" fill="#b5482f"/><ellipse cx="0" cy="-30" rx="104" ry="24" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`;
+   for(let i=0;i<12;i++){const a=i/12*Math.PI*2,cx=Math.cos(a)*74,cy=-30+Math.sin(a)*17;s+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="12" ry="5" fill="none" stroke="#fff" stroke-width="2" transform="rotate(${(a*180/Math.PI).toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`}
+   for(let i=0;i<8;i++){const a=i/8*Math.PI*2;s+=L((Math.cos(a)*28).toFixed(1),(-30+Math.sin(a)*7).toFixed(1),12,3.6,(a*180/Math.PI).toFixed(0),i%2?MK.yellow:'#fff')}
+   return s+`<ellipse cx="0" cy="-30" rx="7" ry="3" fill="${MK.yellow}"/>`+[[-46,-30],[46,-30],[0,-46],[0,-14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}},
+ gur:{w:46,h:42,d:()=>`<path d="M-17 -30 Q-24 -16 -16 -4 Q0 2 16 -4 Q24 -16 17 -30Z" fill="${MK.clay}"/><ellipse cx="0" cy="-30" rx="17" ry="4.6" fill="${MK.clayD}"/><ellipse cx="0" cy="-30" rx="13" ry="3.2" fill="#5b2c0f"/><path d="M-18 -18 Q0 -12 18 -18" stroke="#fde7c7" stroke-width="1.6" fill="none"/><path d="M-11 -26 q-5 8 -3 18" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>`},
+ pithe:{w:62,h:24,d:()=>`<ellipse cx="0" cy="-4" rx="29" ry="5.6" fill="#a3a3a3"/><ellipse cx="0" cy="-6" rx="29" ry="5.6" fill="#f5f5f4"/>`+[[-20,-14],[-2,-14],[-11,-21],[7,-21]].map(([x,y])=>R(x,y,20,8,'#f6e3b4','rx="4"')+`<ellipse cx="${x+18}" cy="${y+4}" rx="2" ry="3.6" fill="#8a5a2b"/>`).join('')+`<path d="M-18 -16 q8 6 16 0 t16 0 t10 -4" stroke="${MK.gur}" stroke-width="2" fill="none" stroke-linecap="round"/>`},
+ jar:{w:34,h:48,d:v=>{const [c,dot,lb]=[['#efe2bf','#fffaf0','TIL'],['#8a4b1c','#a8642c','GUR'],['#fbf3e0','#ffffff','MURI']][v%3];let s=R(-12,-30,24,28,c,'rx="3"');const r=rngOf(60+v);
+   for(let i=0;i<14;i++)s+=`<circle cx="${(r()*20-10).toFixed(1)}" cy="${(-28+r()*24).toFixed(1)}" r="${v%3===1?2.2:1.1}" fill="${dot}"/>`;
+   return s+R(-14,-40,28,40,'rgba(220,235,238,.35)','rx="5" stroke="rgba(150,170,175,.8)" stroke-width="1.2"')+R(-15,-46,30,7,[MK.red,MK.green,MK.saffron][v%3],'rx="2"')+R(-10,-24,20,10,'#fff','rx="1.5"')+TXT(0,-16.6,lb,lb.length>3?5.4:6.4,'#7c2d12')}},
+ lota:{w:36,h:46,d:()=>`<path d="M-8 -40 Q-8 -34 -14 -28 Q-21 -17 -14 -6 Q0 1 14 -6 Q21 -17 14 -28 Q8 -34 8 -40Z" fill="${MK.brass}"/>`+R(-11,-44,22,5,MK.brassL,'rx="2"')+`<path d="M-10 -26 q-5 10 -1 18" stroke="rgba(255,255,255,.45)" stroke-width="3" fill="none"/><path d="M-15 -18 Q0 -14 15 -18" stroke="${MK.brassD}" stroke-width="1.4" fill="none"/>`},
+ haldi:{w:48,h:78,d:()=>{let s='';[[-14,-50,-30,MK.leaf],[12,-54,28,MK.leafL],[-4,-62,-6,MK.leafL],[4,-58,12,MK.leaf],[-16,-38,-55,MK.leafL],[16,-38,55,MK.leaf]].forEach(([x,y,a,c])=>{s+=L(x,y,6,20,a,c)+`<path d="M0 -22 L${x} ${y}" stroke="${MK.leaf}" stroke-width="1.4"/>`});
+   return s+`<path d="M-13 0 L-16 -22 H16 L13 0Z" fill="${C.terra}"/>`+R(-18,-26,36,5,'#a95a3a','rx="2"')+`<path d="M-12 -12 H12" stroke="${MK.yellow}" stroke-width="2"/>`}},
+ mkgarland:{w:250,h:48,d:()=>{const d='M-122 -44 Q-62 2 0 -28 Q62 2 122 -44';let s=`<path d="${d}" stroke="${MK.woodD}" stroke-width="1.6" fill="none"/>`;
+   [[-96,-22],[-64,-13],[-32,-17],[32,-17],[64,-13],[96,-22]].forEach(([x,y],i)=>{const c=MKCOL[i%5];s+=miniKite(x,y,9,c[0],c[1])});
+   return s+`<circle cx="-122" cy="-44" r="3.4" fill="${MK.saffron}"/><circle cx="122" cy="-44" r="3.4" fill="${MK.saffron}"/><circle cx="0" cy="-28" r="3.4" fill="${MK.saffron}"/>`}}
+});
+{const pD=IT.pillow.d;IT.pillow.d=v=>{if(v<50)return pD(v);const sh=`M-27 0 Q-31 -23 -25 -44 Q0 -49 25 -44 Q31 -23 27 0 Q0 4 -27 0Z`;
+  if(v%2)return `<path d="${sh}" fill="${MK.green}"/><path d="M-21 -6 Q-24 -23 -19 -38 Q0 -42 19 -38 Q24 -23 21 -6 Q0 -3 -21 -6Z" fill="none" stroke="${MK.yellow}" stroke-width="2"/>`+miniKite(0,-22,9,MK.yellow,MK.saffron);
+  return `<path d="${sh}" fill="${MK.saffron}"/>`+[[-12,-32],[0,-36],[12,-32],[-12,-14],[0,-10],[12,-14],[0,-23]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#e5e7eb" stroke="${MK.red}" stroke-width="1.2"/>`).join('')}}
+{const kD=IT.letterK.d;IT.letterK.d=v=>v!==5?kD(v):`<path d="M-15 0 V-46 H-5 V-27 L8 -46 H20 L4 -24 L20 0 H8 L-2 -17 L-5 -13 V0 Z" fill="${MK.saffron}" stroke="${MK.orange}" stroke-width="1"/><path d="M-13 -44 V-2" stroke="rgba(255,255,255,.45)" stroke-width="2"/>`+miniKite(16,-46,6,MK.pink,MK.sky)}
+{const tD=IT.trash.d;IT.trash.d=v=>{if(v<50)return tD(v);const k=v%3;
+  if(k===0)return `<path d="M-12 -2 L-14 -14 L-2 -22 L4 -12 L12 -16 L10 -2Z" fill="${MK.pink}"/><path d="M-12 -6 L8 -18" stroke="${MK.woodD}" stroke-width="1.4"/><path d="M-2 -22 L4 -12" stroke="#fff" stroke-width="1" opacity=".6"/>`;
+  if(k===1)return `<path d="M-14 -6 q4 -12 10 -4 q6 8 8 -6 q2 -10 -8 -6 q-10 4 0 10 q10 6 12 -4" stroke="#e11d48" stroke-width="1.4" fill="none"/>`;
+  return `<path d="M-12 -3 L10 -10 L12 -5 L-10 2Z" fill="#d9e3b5"/><path d="M-8 -2 l-4 4 M-4 -3 l-3 5 M0 -5 l-2 5" stroke="#b5c27a" stroke-width="1"/><path d="M10 -10 L12 -5" stroke="${MK.cane}" stroke-width="2"/>`}}
+['kite','tukkal','chatai','kolam','mkgarland'].forEach(k=>NOSH.add(k));
+['chatai','kolam','mkgarland','sugarcane'].forEach(k=>BIGZ.add(k));
+Object.assign(GLOW,{tukkal:[28,80,70,0]});
+
+/* ---------- Sankranti furniture and toys ---------- */
+function charpai(x,w,y){let s=R(x+8,y,9,40,MK.woodD,'rx="2"')+R(x+w-17,y,9,40,MK.woodD,'rx="2"')+`<path d="M${x} ${y} L${x+16} ${y-20} H${x+w-16} L${x+w} ${y}Z" fill="#ead6a6"/>`;
+  for(let i=1;i<14;i++){const t=i/14;s+=`<line x1="${(x+w*t-8).toFixed(1)}" y1="${y}" x2="${(x+16+(w-32)*t+8).toFixed(1)}" y2="${y-20}" stroke="#c9a76a" stroke-width="1.2"/><line x1="${(x+w*t+8).toFixed(1)}" y1="${y}" x2="${(x+16+(w-32)*t-8).toFixed(1)}" y2="${y-20}" stroke="#c9a76a" stroke-width="1.2"/>`}
+  return s+R(x-2,y-2,w+4,9,'#8b5a2b','rx="3"')+`<path d="M${x+16} ${y-20} H${x+w-16}" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/>`}
+const lineY=x=>{const t=(x-32)/536;return 262+76*t*(1-t)};
+function terraceBack(tod){const sky={D:['#4ea7e0','#cdeaf6'],S:['#e8733f','#fcd9a0'],N:['#141b3d','#3b3f7a']}[tod];
+  let s=`<defs><linearGradient id="mkSky${tod}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>`+R(WX0,0,WW,440,`url(#mkSky${tod})`);
+  if(tod==='D')s+=`<circle cx="470" cy="100" r="58" fill="#fff7c2" opacity=".45"/><circle cx="470" cy="100" r="36" fill="#fde047"/>`;
+  if(tod==='S')s+=`<circle cx="420" cy="330" r="80" fill="#ffd8a8" opacity=".5"/><circle cx="420" cy="330" r="48" fill="#fb923c"/>`;
+  if(tod==='N'){s+=`<circle cx="480" cy="90" r="22" fill="#fef3c7"/><circle cx="490" cy="84" r="20" fill="#141b3d"/>`;const r=rngOf(91);for(let i=0;i<40;i++)s+=`<circle cx="${(WX0+r()*WW).toFixed(0)}" cy="${(r()*300).toFixed(0)}" r="${(.6+r()*1.1).toFixed(1)}" fill="#fff" opacity=".8"/>`}
+  const r=rngOf(37),bc={D:'#a9c3cf',S:'#c0786a',N:'#232a52'}[tod];let x=WX0;
+  while(x<WX0+WW){const w=60+r()*90,h=50+r()*80;s+=R(x,440-h,w,h,bc);if(r()<.45)s+=R(x+w*.3,440-h-22,26,22,bc,'rx="3"');
+    if(tod==='N')for(let i=0;i<3;i++)if(r()<.6)s+=R(x+8+r()*(w-20),440-h+10+r()*(h-24),6,7,'#fcd34d','opacity=".8"');x+=w+4}
+  if(tod!=='N')[[80,120,0],[230,70,1],[640,90,3],[-180,110,4],[860,150,2],[350,170,2]].forEach(([kx,ky,c])=>{s+=`<path d="M${kx} ${ky+10} q20 60 ${kx>300?-40:40} 160" stroke="rgba(80,80,80,.35)" stroke-width=".8" fill="none"/>`+miniKite(kx,ky,8,MKCOL[c][0],MKCOL[c][1])});
+  else [[90,140],[260,100],[660,120],[-160,90],[880,160],[360,180]].forEach(([kx,ky])=>s+=`<circle cx="${kx}" cy="${ky}" r="10" fill="#ffd27a" opacity=".25"/>`+R(kx-3,ky-5,6,9,'#ffe7a0','rx="2"')+`<path d="M${kx} ${ky+4} q${kx>300?-6:6} 30 ${kx>300?-20:20} 90" stroke="rgba(255,255,255,.18)" stroke-width=".8" fill="none"/>`);
+  return s}
+function parapet(tod){const [p,c]={D:['#efe6d8','#ddd0bb'],S:['#f0d2b8','#e0bb9c'],N:['#a4a0bb','#8d89a8']}[tod];
+  let s=R(WX0,436,WW,109,p)+R(WX0,428,WW,12,c)+R(WX0,440,WW,4,'rgba(0,0,0,.08)');for(let x=WX0+40;x<WX0+WW;x+=80)s+=`<line x1="${x}" y1="444" x2="${x}" y2="545" stroke="rgba(0,0,0,.05)" stroke-width="2"/>`;
+  return s+R(WX0,545,WW,3,'rgba(0,0,0,.08)')}
+function clothesline(){return R(28,250,8,182,'#8a8f94','rx="2"')+R(564,250,8,182,'#8a8f94','rx="2"')+`<path d="M32 262 Q300 338 568 262" stroke="#6b7280" stroke-width="1.6" fill="none"/>`}
+function kiteToy(x,y){return `<g class="xtoy" data-type="kite" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})" style="cursor:pointer"><rect x="-30" y="-110" width="60" height="112" fill="transparent"/>`+
+  `<g transform="scale(.55)">${IT.charkhi.d(0)}</g><g class="fly"><path d="M0 -18 Q-14 -50 -4 -78" stroke="#e11d48" stroke-width="1" fill="none"/><g transform="translate(-4 -70) scale(.6) rotate(-10)">${IT.kite.d(0).replace(/<rect[^>]*\/>/,'')}</g></g></g>`}
+function pongalToy(x,y){return `<g class="xtoy" data-type="pongal" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})" style="cursor:pointer"><rect x="-30" y="-74" width="60" height="76" fill="transparent"/>`+
+  R(-26,-14,52,14,'#4b5563','rx="3"')+`<circle class="glow" cx="0" cy="-14" r="14" fill="#fb923c" fill-opacity=".6"/><path d="M-12 -14 q4 -8 8 0 q4 -8 8 0 q4 -8 8 0" fill="#f97316"/><g class="shake">`+
+  `<path d="M-14 -58 Q-28 -52 -26 -34 Q-24 -14 0 -14 Q24 -14 26 -34 Q28 -52 14 -58Z" fill="${MK.clay}"/><path d="M-24 -40 Q0 -34 24 -40 M-25 -30 Q0 -24 25 -30" stroke="#fde7c7" stroke-width="1.8" fill="none"/>`+
+  L(-16,-56,3,10,-40,MK.leafL)+L(16,-56,3,10,40,MK.leaf)+`<path d="M-15 -58 Q0 -52 15 -58" stroke="${MK.yellow}" stroke-width="3" fill="none"/>`+
+  `<path class="foam" d="M-14 -58 Q-16 -70 -6 -68 Q-2 -76 6 -70 Q16 -72 14 -58Z" fill="#fffdf5"/><circle cx="-4" cy="-66" r="1.6" fill="#f5f0e1"/><circle cx="5" cy="-64" r="1.4" fill="#f5f0e1"/></g></g>`}
+
+/* ---------- Sankranti rooms ---------- */
+function sceneTerrace(t){
+  const tod=t<=2?'D':t===3?'S':'N';
+  let s=room({wall:'#9fd3ef',floor:{D:'#c98f5f',S:'#c2805a',N:'#7d5d52'}[tod],base:'#e6d8c3',noFestoon:true})+terraceBack(tod)+(SANKRANTI.look?kiteBunting(6):'')+clothesline()+parapet(tod)+charpai(290,230,586)+bin(566,640)+kiteToy(556,428);
+  const k=(x,v)=>({x,y:Math.round(lineY(x)+78),w:60,h:86,kind:'kite',v}),tk=(x,v)=>({x,y:Math.round(lineY(x)+66),w:32,h:70,kind:'tukkal',v});
+  const sl=[k(140,0),k(250,1),k(360,2),{x:190,y:428,w:80,h:44,kind:'charkhi',v:0},{x:270,y:428,w:62,h:44,kind:'tilgul'},{x:120,y:428,w:42,h:52,kind:'letterK',v:5},
+    {x:172,y:646,w:282,h:52,kind:'chatai',layer:0},{x:330,y:568,w:62,h:52,kind:'pillow',v:50},{x:395,y:568,w:62,h:52,kind:'pillow',v:51},{x:566,y:640,w:84,h:92,kind:'trash',bin:true}];
+  if(t>=2)sl.push(k(470,3),{x:350,y:428,w:80,h:44,kind:'charkhi',v:1},{x:422,y:428,w:60,h:32,kind:'chikki'},{x:455,y:568,w:62,h:30,kind:'jalebi'},{x:552,y:556,w:56,h:62,kind:'matka'});
+  if(t>=3)sl.push(k(80,4),tk(195,0),tk(305,1),{x:486,y:428,w:68,h:50,kind:'radio'},{x:504,y:568,w:52,h:32,kind:'cap'});
+  if(t>=4)sl.push(tk(415,0),tk(525,1),{x:300,y:500,w:256,h:52,kind:'mkgarland'});
+  return {furn:s+WINGS.mkTerrace(tod),top:kachori(66,430,.62),trash:[1,2,2,3][t-1],trashV:50,binMsg:'That is kite rubbish. It goes in the bin.',spill:[[150,460,428]],slots:sl}}
+function backsplash(x,y,w,h){let s=R(x,y,w,h,'#fdf6e3');for(let xx=x;xx<=x+w;xx+=24)s+=`<line x1="${xx}" y1="${y}" x2="${xx}" y2="${y+h}" stroke="#eadfc4" stroke-width="1.2"/>`;for(let yy=y;yy<=y+h;yy+=19)s+=`<line x1="${x}" y1="${yy}" x2="${x+w}" y2="${yy}" stroke="#eadfc4" stroke-width="1.2"/>`;return s}
+function sceneKitchen(t){
+  let s=room({wall:'#f4e2b8',floor:'#a8493b',base:'#e7cfa0'})+wallWindow(40,110,120,170)+beam(40,160,220,520)+backsplash(200,300,370,106)+floatShelf(230,250,330)+panel(200,406,370,14)+drawers(210,420,120,125,3)+cabinet(450,420,112,125,22)+R(342,420,96,125,'#f1e9db',EDGE)+pongalToy(540,406)+bin(578,638);
+  if(t>=2)s+=`<circle cx="196" cy="60" r="2.6" fill="#7a4a24"/>`;if(t>=3)s+=`<circle cx="300" cy="60" r="2.6" fill="#7a4a24"/>`;
+  const sl=[{x:262,y:406,w:62,h:44,kind:'tilgul'},{x:330,y:406,w:50,h:46,kind:'gur'},{x:400,y:406,w:66,h:28,kind:'pithe'},{x:262,y:250,w:38,h:52,kind:'jar',v:0},{x:310,y:250,w:38,h:52,kind:'jar',v:1},
+    {x:470,y:250,w:42,h:52,kind:'letterK',v:5},{x:330,y:640,w:244,h:66,kind:'kolam',layer:0},{x:34,y:560,w:50,h:184,kind:'sugarcane',layer:2},{x:578,y:638,w:84,h:92,kind:'trash',bin:true}];
+  if(t>=2)sl.push({x:358,y:250,w:38,h:52,kind:'jar',v:2},{x:196,y:138,w:60,h:86,kind:'kite',v:1},{x:80,y:560,w:50,h:184,kind:'sugarcane',layer:2},{x:150,y:616,w:62,h:52,kind:'pillow',v:50},{x:510,y:618,w:62,h:52,kind:'pillow',v:51});
+  if(t>=3)sl.push({x:470,y:406,w:40,h:50,kind:'lota'},{x:410,y:250,w:62,h:58,kind:'books',v:2},{x:528,y:250,w:52,h:82,kind:'haldi'},{x:300,y:138,w:60,h:86,kind:'kite',v:3});
+  if(t>=4)sl.push({x:462,y:140,w:256,h:52,kind:'mkgarland'},{x:222,y:566,w:56,h:62,kind:'matka'},{x:270,y:618,w:62,h:44,kind:'tilgul'},{x:390,y:618,w:40,h:50,kind:'lota'});
+  return {furn:s+WINGS.mkKitchen(),top:kachori(100,290,.6),trash:[1,2,2,3][t-1],trashV:50,binMsg:'That is festival rubbish. It goes in the bin.',spill:[[215,440,406]],slots:sl}}
+ART.kite=(x,y,w,h)=>R(x,y,w,h,'#dbeef8')+miniKite(x+w/2,y+h*.5,w*.28,MK.saffron,MK.pink)+`<path d="M${x+w/2} ${y+h*.75} q${w*.2} ${h*.1} ${w*.1} ${h*.25}" stroke="#6b7280" stroke-width=".8" fill="none"/>`;
+ART.mksun=(x,y,w,h)=>R(x,y,w,h,'#fef3c7')+`<circle cx="${x+w/2}" cy="${y+h/2}" r="${w*.2}" fill="${MK.saffron}"/>`+[...Array(8)].map((_,i)=>`<line x1="${x+w/2}" y1="${y+h/2-w*.26}" x2="${x+w/2}" y2="${y+h/2-w*.36}" stroke="${MK.orange}" stroke-width="2" transform="rotate(${i*45} ${x+w/2} ${y+h/2})"/>`).join('');
+Object.assign(WINGS,{
+ mkTerrace:tod=>`<g transform="translate(-120 428)">${IT.matka.d()}</g><g transform="translate(-250 428)">${IT.charkhi.d(2)}</g><g transform="translate(-360 640)">${IT.sugarcane.d()}</g>`+
+   `<g transform="translate(700 428)">${IT.tilgul.d()}</g><g transform="translate(820 428)">${IT.charkhi.d(1)}</g><g transform="translate(940 640)">${IT.sugarcane.d()}</g>`,
+ mkKitchen:()=>artFrame(-110,300,64,84,MK.woodD,'kite')+artFrame(-200,268,52,64,MK.brassD,'mksun')+`<g transform="translate(-330 548)">${IT.matka.d()}</g><g transform="translate(-260 548)">${IT.sugarcane.d()}</g>`+pampas(-90,548)+
+   artFrame(700,300,64,84,MK.brassD,'mksun')+artFrame(790,268,52,64,MK.woodD,'kite')+`<g transform="translate(920 548)">${IT.sugarcane.d()}</g>`+pampas(700,548)
+});
+if(SANKRANTI.levels){
+  COLS.push({name:"Kachori's Kite Terrace",sub:'Kites on the line, til-gul and a sunny rooftop',season:'sankranti'},{name:"Kachori's Sankranti Kitchen",sub:'Til laddoos, pithe and a pot of pongal',season:'sankranti'});
+  const ci=COLS.length-2;
+  [['First Kites','Kites on the line, a spool and til-gul'],['Kai Po Che!','Another kite, chikki and jalebi'],['Sunset Flying','A radio, a cap and kite lanterns'],['Lanterns in the Sky','Night kites and the whole terrace']]
+    .forEach(([n,sb],i)=>LEVELS.push({id:'mkt'+(i+1),col:ci,name:n,sub:sb,build:()=>sceneTerrace(i+1),seed:1117+i*7,guided:i<2,tier:TIERS[i],wins:KWIN}));
+  [['Til-Gul','Laddoos, gur and the jars'],['Sugarcane','A wall kite, floor seats and more sugarcane'],['Pongal Morning','A brass lota, a recipe book and haldi'],['Pongalo Pongal!','A kite garland and every last thing']]
+    .forEach(([n,sb],i)=>LEVELS.push({id:'mkk'+(i+1),col:ci+1,name:n,sub:sb,build:()=>sceneKitchen(i+1),seed:1223+i*9,guided:i<2,tier:TIERS[i],wins:KWIN}));
+  Object.assign(TALES,{
+   mkt1:["The kites arrived this morning and were hung on the line to wait for the wind. Kachori decided they were birds and brought every one of them down.",
+    "Kites on the line, til-gul on the ledge, and Kachori sunbathing on the parapet. The wind can come whenever it likes."],
+   mkt2:["Next door someone cut a kite and the whole street shouted 'Kai po che!'. Kachori jumped, and so did the jalebi.",
+    "Chikki on the ledge, jalebi back on its plate. Kachori watches the sky, waiting for the next 'Kai po che!'"],
+   mkt3:["In the evening the radio came up to the terrace. Kachori found the end of the manja and unrolled the whole spool across the floor.",
+    "The music is on and the last kites turn gold in the sunset. Kachori has forgiven the radio for being loud."],
+   mkt4:["After dark, paper lanterns go up on the kite strings and float over the rooftops. Kachori tried to catch one and took the clothesline down with her.",
+    "The lanterns drift across the sky like slow stars. Kachori counts them, loses track, and falls asleep on the warm parapet."],
+   mkk1:["Til-gul is handed out with the words 'take this sweet, and speak sweetly'. Kachori took a laddoo without asking, and the jars went flying.",
+    "The jars are back in a row and the laddoos are in their bowl. Kachori says nothing sweet, but she does purr."],
+   mkk2:["The sugarcane arrived for the festival, taller than everyone in the house. Kachori climbed one, and it did not hold her.",
+    "The sugarcane stands by the window and the floor seats are ready. Kachori takes the softest one, obviously."],
+   mkk3:["For Pongal, rice is cooked with milk and jaggery until the pot boils over, for a year of plenty. Kachori watched it bubble and decided the counter needed clearing.",
+    "The pot is on the stove and the brass lota shines. Kachori waits patiently, in case someone drops a spoon."],
+   mkk4:["Guests are coming for pithe and pongal, and the kitchen looks like a kite crashed into it. Kachori has sesame seeds in her fur and no regrets.",
+    "Pongalo pongal! The pot has boiled over, the kites are up and the kitchen smells of gur. Happy Sankranti from Kachori."]});
+  LEVELS.forEach(l=>{const t=TALES[l.id];if(t&&!l.intro){l.intro=t[0];l.outro=t[1]}});
+}
+const MKSTORY=`It's Kachori's first Makar Sankranti, the harvest festival when the sun moves into Makara and the days grow longer. The sky fills with kites, the kitchen fills with sesame and jaggery, and Kachori wants all of it. Help her get the terrace and the kitchen ready.`;
+const KAIPO=["Kai po che! Kachori is not sure whose kite that was.",'Up goes the kite. Kachori watches it like a bird.','Kachori pats the manja. Carefully.'];
+const PONGAL=['Pongalo pongal! The pot boils over.','Kachori stays well back from the stove.','Bubble, bubble. Kachori sniffs the sweet steam.'];
+function kitesUp(){if(RM||!G)return;const fx=svg.querySelector('#fx');if(!fx)return;const v=G.view;let h='';
+  for(let i=0;i<9;i++){const x=v.x0+v.w*(.08+.84*Math.random()),dx=(Math.random()*80-40).toFixed(0),d=(2.6+Math.random()*1.4).toFixed(1),b=(i*.18).toFixed(2),c=MKCOL[i%5];
+    h+=`<g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.8;1" dur="${d}s" begin="${b}s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="${x.toFixed(0)} ${v.h+40}" to="${(x+ +dx).toFixed(0)} 30" dur="${d}s" begin="${b}s" fill="freeze"/><g><animateTransform attributeName="transform" type="rotate" values="-12;12;-12" dur="1.2s" repeatCount="indefinite"/>${miniKite(0,0,12,c[0],c[1])}<path d="M0 11 q6 30 -4 60" stroke="rgba(80,80,80,.4)" stroke-width="1" fill="none"/></g></g>`}
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;fx.appendChild(g);setTimeout(()=>g.remove(),5200);blip(300,900,.5,'sine',.04)}
+function mkToy(el){const t=el.dataset.type,x=+el.dataset.x,y=+el.dataset.y;
+  if(t==='kite'){el.classList.add('soar');blip(260,820,.6,'sine',.05);setTimeout(()=>blip(820,520,.4,'sine',.03),700);toast(KAIPO[(Math.random()*KAIPO.length)|0]);setTimeout(()=>{el.classList.remove('soar');delete el.dataset.busy},2700)}
+  if(t==='pongal'){el.classList.add('ring');for(let i=0;i<8;i++)setTimeout(()=>blip(220+Math.random()*200,160,.06,'sine',.05),i*110);
+    if(!RM)for(let i=0;i<26;i++)setTimeout(()=>spark(x+(Math.random()-.5)*24,y-66,(Math.random()-.5)*2.6,-(1+Math.random()*2.4),i%3?'#fffdf5':'#f3e7c9',40+Math.random()*20,2.6),i*40);
+    toast(PONGAL[(Math.random()*PONGAL.length)|0]);setTimeout(()=>{el.classList.remove('ring');delete el.dataset.busy},1400)}}
+{const _p=playToy;playToy=function(el){if(el.dataset.type==='kite'||el.dataset.type==='pongal'){if(el.dataset.busy)return;el.dataset.busy='1';return mkToy(el)}return _p(el)}}
+
 /* ================= play logging (GoatCounter) =================
    Set GC_CODE to your GoatCounter site code to switch logging on.
    It only runs on the public GitHub Pages link, never inside Claude. */
@@ -1344,12 +1533,13 @@ const STORIES={
   xmas:btn=>`<section class="story xstory"><div class="snowbg"></div><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">${XMAS.look?'New for Christmas · ':''}two rooms, eight levels</span><h2>Kachori's First Christmas</h2><p>${XSTORY}</p>${btn}</div></section>`,
   diwali:btn=>`<section class="story dstory"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}<g transform="translate(26 0) scale(.7)">${IT.diya.d(0)}</g></svg><div class="tx"><span class="lvl">Two rooms, eight levels</span><h2>Kachori's First Diwali</h2><span class="dlh">शुभ दीपावली</span><p>${DSTORY}</p>${btn}</div></section>`,
   newyear:btn=>`<section class="story nystory"><div class="sparkbg"></div><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">${NEWYEAR.look?'New for '+NYEAR+' · ':''}two rooms, eight levels</span><h2>Kachori's New Year</h2><p>${NYSTORY}</p>${btn}</div></section>`,
+  sankranti:btn=>`<section class="story mkstory"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}${SANKRANTI.look?'':miniKite(24,-84,8,MK.saffron,MK.pink)}</svg><div class="tx"><span class="lvl">${SANKRANTI.look?'New for Sankranti · ':''}two rooms, eight levels</span><h2>Kachori's First Sankranti</h2><p>${MKSTORY}</p>${btn}</div></section>`,
   kachori:btn=>`<section class="story"><svg viewBox="-40 -105 80 112" aria-hidden="true">${kachori(0,0,1)}</svg><div class="tx"><span class="lvl">Her own rooms · eight levels</span><h2>Kachori's Paradise</h2><p>${KSTORY}</p>${btn}</div></section>`,
   classic:btn=>`<section class="story"><div class="tx"><span class="lvl">Where it all started · twelve levels</span><h2>Classic Rooms</h2><p>Desks, cosy nooks and a lot of colour. Kachori has tested every shelf in all three.</p>${btn}</div></section>`};
 function playBtn(ids,best){if(!ids.length)return '';const nx=ids.find(i=>!best[LEVELS[i].id]),done=ids.filter(i=>best[LEVELS[i].id]).length,next=nx??ids[0];
   const label=nx===undefined?'Play again: '+LEVELS[next].name:(done?'Continue: ':'Start: ')+LEVELS[nx].name;return `<button class="btn primary go" data-play="${next}">${label}</button>`}
 function renderHome(){const best=load();
-  const strip=$('toranStrip');if(strip){const on=DIWALI.look||XMAS.look||NEWYEAR.look;strip.toggleAttribute('hidden',!on);if(on&&!strip.innerHTML)strip.innerHTML=DIWALI.look?festoon(4):XMAS.look?pineSwag(4):tinselSwag(4)}
+  const strip=$('toranStrip');if(strip){const on=DIWALI.look||XMAS.look||NEWYEAR.look||SANKRANTI.look;strip.toggleAttribute('hidden',!on);if(on&&!strip.innerHTML)strip.innerHTML=DIWALI.look?festoon(4):XMAS.look?pineSwag(4):NEWYEAR.look?tinselSwag(4):kiteBunting(4)}
   const lvIn=g=>LEVELS.map((l,i)=>i).filter(i=>COLS[LEVELS[i].col].group===g);
   $('tabs').innerHTML=GORDER.map(g=>{const ids=lvIn(g.id),done=ids.filter(i=>best[LEVELS[i].id]).length;
     return `<button class="tab" role="tab" data-g="${g.id}" aria-selected="${g.id===TAB}">${g.name}${g.season&&!done?'<span class="new">New</span>':`<small>${done}/${ids.length}</small>`}</button>`}).join('');
@@ -1369,7 +1559,7 @@ function card(lv,i,best){{const b=best[lv.id];const sc=lv.build();
   <div class="row"><span class="stars">${[1,2,3].map(k=>starSVG(b&&b.stars>=k)).join('')}</span><span>${b?'Best '+fmt(b.time):'Not played'}</span></div></div></button>`}}
 
 /* ================= game ================= */
-const DEFIDS=['warmWall','nightG','snowSky','plaidP','wallShade','beamG','vig','roomClip','warmG','stripeP','checkP','ginghamP','ginghamR'];
+const DEFIDS=['warmWall','nightG','snowSky','plaidP','wallShade','beamG','vig','roomClip','warmG','stripeP','checkP','ginghamP','ginghamR','mkSkyD','mkSkyS','mkSkyN'];
 const gid=h=>{for(const n of DEFIDS)h=h.split(`id="${n}"`).join(`id="g${n}"`).split(`url(#${n})`).join(`url(#g${n})`);return h};
 function viewFor(){const st=document.querySelector('.stage'),r=st?st.getBoundingClientRect():{width:0,height:0};
   if(!r.width||!r.height)return {x0:0,w:600,h:640};const ar=r.width/r.height;let w=600,h=640;
@@ -1399,7 +1589,8 @@ function startLevel(i){
   $('iCat').innerHTML=kachori(0,0,1);$('iTier').textContent=lv.tier+' · '+COLS[lv.col].name;$('iTitle').textContent=lv.name;$('iText').textContent=lv.intro||'';
   $('intro').hidden=!lv.intro;if(!lv.intro)startHint();
 }
-function startHint(){if(G&&/^ny/.test(G.lv.id)){toast(G.lv.id.startsWith('nyp')?'Tip: tap the party popper.':'Tip: tap the alarm clock on the desk.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}
+function startHint(){if(G&&/^mk/.test(G.lv.id)){toast(G.lv.id.startsWith('mkt')?'Tip: tap the kite on the parapet.':'Tip: tap the pongal pot on the stove.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}
+  if(G&&/^ny/.test(G.lv.id)){toast(G.lv.id.startsWith('nyp')?'Tip: tap the party popper.':'Tip: tap the alarm clock on the desk.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}
   if(G&&/^xm/.test(G.lv.id)){toast(G.lv.id.startsWith('xmt')?'Tip: tap the sleigh bells.':'Tip: shake the snow globe on the shelf.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}
   if(G&&/^dw/.test(G.lv.id)){toast('Tip: tap the firecrackers. Kachori will not approve.');setTimeout(()=>G&&!G.drag&&toast(G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.'),2600);return}toast(G&&G.lv.guided?'Pick something up. Its spot will light up.':'No glowing spots here. Use Hint if you get stuck.')}
 function updateMeter(){$('fill').style.width=(G.done/G.total*100)+'%';$('count').textContent=`${G.done} / ${G.total} tidy`}
@@ -1459,8 +1650,8 @@ function sparkle(x,y){const fx=svg.querySelector('#fx');if(RM)return;let h='';
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;fx.appendChild(g);setTimeout(()=>g.remove(),600)}
 function win(){
   G.won=true;clearInterval(timer);G.hintOn=false;showGhosts(()=>false);
-  {const id=G.lv.id,fx=/^dw/.test(id)?'dw':/^xm/.test(id)?'xm':/^ny/.test(id)?'ny':DIWALI.look?'dw':XMAS.look?'xm':NEWYEAR.look?'ny':'';
-   if(fx==='dw')setTimeout(fireworks,900);if(fx==='xm')setTimeout(snowfall,700);if(fx==='ny'){setTimeout(fireworks,900);setTimeout(confettiRain,500)}}
+  {const id=G.lv.id,fx=/^dw/.test(id)?'dw':/^xm/.test(id)?'xm':/^ny/.test(id)?'ny':/^mk/.test(id)?'mk':DIWALI.look?'dw':XMAS.look?'xm':NEWYEAR.look?'ny':SANKRANTI.look?'mk':'';
+   if(fx==='dw')setTimeout(fireworks,900);if(fx==='xm')setTimeout(snowfall,700);if(fx==='ny'){setTimeout(fireworks,900);setTimeout(confettiRain,500)}if(fx==='mk')setTimeout(kitesUp,500)}
   setTimeout(()=>{svg.classList.add('lit');blip(523,784,.25,'sine',.1);setTimeout(()=>blip(784,1046,.3,'sine',.08),180)},250);
   const pen=G.miss+G.hints,stars=pen<=1?3:pen<=4?2:1;levelsDone++;
   track('finish/'+G.lv.id,`Finished: ${G.lv.name}`);track('finish-time/'+bucket(G.t),'Room time: '+bucket(G.t));

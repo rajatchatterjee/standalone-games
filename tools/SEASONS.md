@@ -8,7 +8,7 @@ the game are correct. The game itself switches the festive look on and off by da
 
 | id | Season | Window (look switched on) | Status |
 |---|---|---|---|
-| `sankranti` | Makar Sankranti (kites) | about 7 to 20 January | to build |
+| `sankranti` | Makar Sankranti (kites) | 7 to 20 January | built |
 | `holi` | Holi | about 10 days before Holi to 3 days after (moves each year) | to build |
 | `summer` | Summer holidays (mangoes, beach, ice lollies) | 15 April to 31 May | to build |
 | `monsoon` | Monsoon (rain, chai, paper boats) | 25 June to 10 August | to build |
@@ -50,7 +50,7 @@ just before the `play logging (GoatCounter)` block, headed
    pink bow and blue eyes; keep her recognisable.
 4. **Items.** 12 to 16 new `IT` entries drawn in SVG with origin at bottom-centre, sized
    like the existing ones. Add a seasonal pillow variant and trash variant (use the next
-   free number range: Christmas uses 30+ and New Year 40+, so use 50+, then 60+ ...) and a `letterK`
+   free number range: Christmas uses 30+, New Year 40+ and Sankranti 50+, so use 60+, then 70+ ...) and a `letterK`
    variant (her monogram goes in every level). Add flat items to `NOSH`, big floor items
    to `BIGZ` and the rug list in `makeItems`, lights to `GLOW`, new pattern or gradient ids
    to `DEFIDS`.

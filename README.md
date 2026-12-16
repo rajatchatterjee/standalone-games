@@ -2,7 +2,7 @@
 
 Single-file HTML games that run in any browser.
 
-- **Tidy Corners** (`tidy-corners.html`): a drag-and-drop room tidying game with forty-four levels, starring Kachori, a fluffy white cat. The room picker has four sections, one shown at a time: Christmas (her Christmas Tree and Christmas Eve), Kachori's Paradise (her Snack Corner and Bow Bedroom), Classic Rooms (Desk Corners, Cozy Nooks, Colour Pop) and Diwali (her Doorstep and Diwali Night) and New Year (her Countdown Party and New Year's Day). The season in progress gets its own tab; the rest sit under Festivals.
+- **Tidy Corners** (`tidy-corners.html`): a drag-and-drop room tidying game with fifty-two levels, starring Kachori, a fluffy white cat. The room picker shows one section at a time: Christmas (her Christmas Tree and Christmas Eve), Kachori's Paradise (her Snack Corner and Bow Bedroom), Classic Rooms (Desk Corners, Cozy Nooks, Colour Pop) Diwali (her Doorstep and Diwali Night), New Year (her Countdown Party and New Year's Day) and Makar Sankranti (her Kite Terrace and Sankranti Kitchen). The season in progress gets its own tab; the rest sit under Festivals.
 
 Play online: https://rajatchatterjee.github.io/standalone-games/tidy-corners.html
 
