@@ -6,6 +6,10 @@ Single-file HTML games that run in any browser.
 
 Play online: https://rajatchatterjee.github.io/standalone-games/tidy-corners.html
 
+- **Horde Gates** (`horde-gates.html`): a zombie squad runner in the style of the mobile game ads. Drag to steer your squad through math gates (+10, ×2, −8, ÷2), shoot barrels for extra soldiers or gun upgrades, survive the zombie waves and take down the boss at the end of each level.
+
+  Play online: https://rajatchatterjee.github.io/standalone-games/horde-gates.html
+
 ## Install as an app
 
 Open the link on a phone or tablet and add it to the home screen (Safari: Share, then Add to Home Screen; Chrome: the Install button in the game or the ⋮ menu). It opens full screen with Kachori's icon and works offline.
