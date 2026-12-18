@@ -87,10 +87,10 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMa
 scene.add(sky);
 
 // ============ ocean ============
-const oceanU={uTime:{value:0},fogC:{value:FOG},fogN:{value:80},fogF:{value:420},sunD:{value:new THREE.Vector3(.4,.6,-.7).normalize()}};
+const oceanU={uTime:{value:0},uOff:{value:0},fogC:{value:FOG},fogN:{value:80},fogF:{value:420},sunD:{value:new THREE.Vector3(.4,.6,-.7).normalize()}};
 const ocean=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400,140,140),new THREE.ShaderMaterial({uniforms:oceanU,
-vertexShader:`uniform float uTime;varying vec3 vW;varying vec3 vN;
-float w(vec2 p){return sin(p.x*.07+uTime*1.1)*.7+sin(p.y*.09-uTime*.8)*.6+sin((p.x+p.y)*.19+uTime*1.7)*.25+sin((p.x-p.y)*.33-uTime*2.1)*.12;}
+vertexShader:`uniform float uTime;varying vec3 vW;varying vec3 vN;uniform float uOff;
+float w(vec2 p){p.y-=uOff;return sin(p.x*.07+uTime*1.1)*.7+sin(p.y*.09-uTime*.8)*.6+sin((p.x+p.y)*.19+uTime*1.7)*.25+sin((p.x-p.y)*.33-uTime*2.1)*.12;}
 void main(){vec4 wp=modelMatrix*vec4(position.x,0.,-position.y,1.);float e=.6;float h=w(wp.xz);
 vN=normalize(vec3(-(w(wp.xz+vec2(e,0.))-h)/e,1.,-(w(wp.xz+vec2(0.,e))-h)/e));wp.y+=h;vW=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,
 fragmentShader:`uniform vec3 fogC;uniform float fogN,fogF;uniform vec3 sunD;varying vec3 vW;varying vec3 vN;
@@ -196,7 +196,7 @@ const bGeo=merge([
   piece(Sp(.2),0,1.86,.06,0x6f9160,0),piece(B(.07,.05,.02),-.08,1.9,.25,0xff2020,0),piece(B(.07,.05,.02),.08,1.9,.25,0xff2020,0),
   piece(Sp(.17),-.5,1.45,0,0x6f9160,1),piece(Sp(.17),.5,1.45,0,0x6f9160,2),
   piece(B(.2,.66,.2),-.52,1.08,0,0x6f9160,1),piece(B(.2,.66,.2),.52,1.08,0,0x6f9160,2)]);
-const zMat=rigMaterial({freq:5.5,arm:-1.35,armAmp:.28,leg:.55});
+const zMat=rigMaterial({freq:7.5,arm:-1.35,armAmp:.3,leg:.62});
 const sMat=rigMaterial({freq:11,arm:-1.25,armAmp:.04,leg:.7,rough:.6});
 const bossMat=rigMaterial({freq:2.4,arm:-1.2,armAmp:.35,leg:.45});
 const MAXZ=700,MAXS=40;
@@ -538,13 +538,13 @@ function update(dt){
 // ============ render sync ============
 function syncScene(dt,time){
   for(const m of[zMat,sMat,bossMat])m.userData.u.uTime.value=time;
-  oceanU.uTime.value=time;
+  oceanU.uTime.value=time;oceanU.uOff.value=S.z;
   const sx=S.x,sz=S.z;
   // soldiers
   sMesh.count=form.length;const ph=sMesh.geometry.attributes.aPhase;
   for(let i=0;i<form.length;i++){V.set(sx+form[i][0],0,sz+form[i][1]);Q.setFromAxisAngle(UP,Math.PI);M.compose(V,Q,SC.set(.85,.85,.85));sMesh.setMatrixAt(i,M);ph.array[i]=i*1.7}
   sMesh.instanceMatrix.needsUpdate=true;ph.needsUpdate=true;
-  sMat.userData.u.uLeg.value=S.speed>.5?.7:.05;
+  sMat.userData.u.uLeg.value=.04;sMat.userData.u.uFreq.value=18;
   // shield + label
   shield.scale.set(formW+.5,1.15,1);shield.position.set(sx,.75,sz-.75);shieldEdge.scale.set(formW+.6,1,1);shieldEdge.position.set(sx,1.36,sz-.75);
   drawNum(countLbl,fmt(S.count),'#fff');countLbl.s.position.set(sx,2.25,sz-1.1);
@@ -566,7 +566,7 @@ function syncScene(dt,time){
   // ice glow pulse
   if(S.ice){iceEdge.color.setHSL(.36,1,.55+Math.sin(time*4)*.15);frozenMat.emissiveIntensity=.5+Math.sin(time*3)*.12}
   // railing posts
-  const base=Math.floor(sz/2)*2+40;let k=0;
+  deck.position.z=sz-LEN/2+60;const base=sz+40;let k=0;
   for(let i=0;i<POSTS;i++){const z=base-i*2;for(const s of[-1,1]){V.set(s*(HALF+.45),.65,z);M.compose(V,Q,SC.set(1,1,1));posts.setMatrixAt(k++,M)}}
   posts.instanceMatrix.needsUpdate=true;
   for(const t of towers){if(t.position.z>sz+60)t.position.z-=640}
